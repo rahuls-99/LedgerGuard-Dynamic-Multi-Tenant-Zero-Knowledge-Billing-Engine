@@ -89,6 +89,7 @@ public class LedgerTransactionService {
         txn.setAmount(request.getAmount());
         txn.setCurrency(request.getCurrency());
         txn.setReferenceId(request.getReferenceId());
+        txn.setType("CHARGE");
         txn.setStatus("SUCCESS");
         txn.setCreatedAt(Instant.now());
         transactionRepository.save(txn);

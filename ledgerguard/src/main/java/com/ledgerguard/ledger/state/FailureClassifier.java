@@ -2,51 +2,15 @@ package com.ledgerguard.ledger.state;
 import com.ledgerguard.ledger.entity.TransactionStatus;
 import com.ledgerguard.ledger.posting.CurrencyMismatchException;
 import com.ledgerguard.ledger.posting.InsufficientFundsException;
-import com.ledgerguard.ledger.posting.WalletNotFoundException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
+import com.ledgerguard.limits.LimitExceededException;
 import org.springframework.dao.CannotAcquireLockException;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.dao.QueryTimeoutException;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.TransactionTimedOutException;
-import java.sql.SQLException;
-@Component
-public class FailureClassifier {
-  private static final Logger log = LoggerFactory.getLogger(FailureClassifier.class);
-  public record Classification(TransactionStatus status, FailureCode code, boolean businessFailure) {}
-  public Classification classify(Throwable ex) {
-    String traceId = MDC.get("traceId");
-    if (ex instanceof InsufficientFundsException) return new Classification(TransactionStatus.FAILED, FailureCode.INSUFFICIENT_FUNDS, true);
-    if (ex instanceof CurrencyMismatchException) return new Classification(TransactionStatus.FAILED, FailureCode.CURRENCY_MISMATCH, true);
-    if (ex instanceof WalletNotFoundException) {
-      log.warn("Wallet not found traceId={}: {}", traceId, ex.getMessage());
-      return new Classification(TransactionStatus.ROLLED_BACK, FailureCode.SYSTEM_ERROR, false);
-    }
-    if (isDeadlockOrLockWait(ex)) {
-      log.warn("Deadlock/lock timeout traceId={}", traceId, ex);
-      return new Classification(TransactionStatus.FAILED, FailureCode.DEADLOCK_RETRIES_EXHAUSTED, true);
-    }
-    if (ex instanceof QueryTimeoutException || ex instanceof TransactionTimedOutException) {
-      log.error("Transaction timeout traceId={}", traceId, ex);
-      return new Classification(TransactionStatus.ROLLED_BACK, FailureCode.TIMEOUT, false);
-    }
-    if (ex instanceof DataIntegrityViolationException) {
-      log.error("DB integrity violation traceId={}", traceId, ex);
-      return new Classification(TransactionStatus.ROLLED_BACK, FailureCode.SYSTEM_ERROR, false);
-    }
-    log.error("Unexpected posting failure traceId={}", traceId, ex);
-    return new Classification(TransactionStatus.ROLLED_BACK, FailureCode.SYSTEM_ERROR, false);
-  }
-  public boolean isDeadlockOrLockWait(Throwable ex) {
-    Throwable curr = ex;
-    while (curr != null) {
-      if (curr instanceof DeadlockLoserDataAccessException || curr instanceof CannotAcquireLockException) return true;
-      if (curr instanceof SQLException sqlEx && (sqlEx.getErrorCode() == 1213 || sqlEx.getErrorCode() == 1205)) return true;
-      curr = curr.getCause();
-    }
-    return false;
-  }
+import java.sql.SQLTransientException;
+import java.util.concurrent.TimeoutException;
+@Component public class FailureClassifier {
+public record ClassifiedFailure(FailureCode code, TransactionStatus status, boolean businessFailure, String storedFailureReason, String safeClientMessage) {}
+public boolean isDeadlockOrLockWait(Exception ex) { Throwable curr = ex; while (curr != null) { if (curr instanceof DeadlockLoserDataAccessException || curr instanceof CannotAcquireLockException || curr instanceof SQLTransientException) return true; String msg = curr.getMessage(); if (msg != null) { String lower = msg.toLowerCase(); if (lower.contains("deadlock") || lower.contains("lock wait timeout")) return true; } curr = curr.getCause(); } return false; }
+public ClassifiedFailure classify(Throwable ex) { Throwable curr = ex; while (curr != null) { if (curr instanceof InsufficientFundsException) return new ClassifiedFailure(FailureCode.INSUFFICIENT_FUNDS, TransactionStatus.FAILED, true, FailureCode.INSUFFICIENT_FUNDS.name(), FailureCode.INSUFFICIENT_FUNDS.getUserMessage()); if (curr instanceof CurrencyMismatchException) return new ClassifiedFailure(FailureCode.CURRENCY_MISMATCH, TransactionStatus.FAILED, true, FailureCode.CURRENCY_MISMATCH.name(), FailureCode.CURRENCY_MISMATCH.getUserMessage()); if (curr instanceof LimitExceededException lee) return new ClassifiedFailure(FailureCode.LIMIT_EXCEEDED, TransactionStatus.FAILED, true, "LIMIT_EXCEEDED:" + lee.getLimitCode(), FailureCode.LIMIT_EXCEEDED.getUserMessage()); if (curr instanceof QueryTimeoutException || curr instanceof TimeoutException) return new ClassifiedFailure(FailureCode.TIMEOUT, TransactionStatus.ROLLED_BACK, false, FailureCode.TIMEOUT.name(), FailureCode.TIMEOUT.getUserMessage()); curr = curr.getCause(); } return new ClassifiedFailure(FailureCode.SYSTEM_ERROR, TransactionStatus.ROLLED_BACK, false, FailureCode.SYSTEM_ERROR.name(), FailureCode.SYSTEM_ERROR.getUserMessage()); }
 }

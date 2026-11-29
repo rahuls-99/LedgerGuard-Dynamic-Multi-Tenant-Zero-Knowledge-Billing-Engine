@@ -1,33 +1,44 @@
 package com.ledgerguard.ledger.posting;
+
 import com.ledgerguard.ledger.entity.*;
 import com.ledgerguard.ledger.repository.LedgerTransactionRepository;
 import com.ledgerguard.ledger.repository.WalletLedgerEntryRepository;
 import com.ledgerguard.ledger.repository.WalletRepository;
+import com.ledgerguard.limits.LimitEnforcer;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+
 @Component
 public class PostingTransactionExecutor {
+
     private final WalletRepository walletRepository;
     private final LedgerTransactionRepository transactionRepository;
     private final WalletLedgerEntryRepository entryRepository;
     private final ObjectProvider<FailureInjector> failureInjectorProvider;
+    private final LimitEnforcer limitEnforcer;
+
     public PostingTransactionExecutor(WalletRepository walletRepository,
                                       LedgerTransactionRepository transactionRepository,
                                       WalletLedgerEntryRepository entryRepository,
-                                      ObjectProvider<FailureInjector> failureInjectorProvider) {
+                                      ObjectProvider<FailureInjector> failureInjectorProvider,
+                                      LimitEnforcer limitEnforcer) {
         this.walletRepository = walletRepository;
         this.transactionRepository = transactionRepository;
         this.entryRepository = entryRepository;
         this.failureInjectorProvider = failureInjectorProvider;
+        this.limitEnforcer = limitEnforcer;
     }
+
     @Transactional(timeout = 5, rollbackFor = Exception.class)
     public BigDecimal executeAtomicPosting(PostingCommand cmd, String systemWalletId) {
         if (cmd.amount() == null || cmd.amount().compareTo(BigDecimal.ZERO) <= 0) {
@@ -49,6 +60,13 @@ public class PostingTransactionExecutor {
         if (!debitWallet.isSystem() && debitWallet.getBalance().compareTo(normalizedAmount) < 0) {
             throw new InsufficientFundsException("Insufficient funds in wallet " + debitWallet.getId());
         }
+
+        LimitEnforcer.LockedCounters lockedCounters = null;
+        if (cmd.type() == TransactionType.CHARGE) {
+            limitEnforcer.checkPerChargeLimit(normalizedAmount);
+            lockedCounters = limitEnforcer.checkAndLockPeriodLimits(Instant.now(), normalizedAmount);
+        }
+
         BigDecimal newDebitBalance = debitWallet.getBalance().subtract(normalizedAmount);
         BigDecimal newCreditBalance = creditWallet.getBalance().add(normalizedAmount);
         debitWallet.setBalance(newDebitBalance);
@@ -63,6 +81,9 @@ public class PostingTransactionExecutor {
         ));
         if (transactionRepository.transitionFromPending(cmd.transactionId(), TransactionStatus.SUCCESS, null) == 0) {
             throw new IllegalStateException("Transaction is no longer PENDING: " + cmd.transactionId());
+        }
+        if (lockedCounters != null) {
+            limitEnforcer.recordSuccess(lockedCounters, normalizedAmount);
         }
         if (injector != null) injector.checkpoint(FailureInjector.Point.BEFORE_COMMIT);
         return customerWallet.getBalance();

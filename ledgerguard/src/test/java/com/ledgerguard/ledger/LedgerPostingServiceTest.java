@@ -36,6 +36,9 @@ class LedgerPostingServiceTest {
     void setUp() {
         TenantContext.setTenantId("alpha");
         failureInjector.clear();
+        jdbcTemplate.update("UPDATE billing_limits SET limit_value = 5000000.0000, enforced = 1 WHERE code IN ('MONTHLY_CHARGE_AMOUNT', 'DAILY_CHARGE_AMOUNT')");
+        jdbcTemplate.update("UPDATE billing_limits SET limit_value = 100000.0000, enforced = 1 WHERE code = 'MAX_CHARGE_AMOUNT'");
+        jdbcTemplate.update("DELETE FROM spend_counters");
     }
     @AfterEach
     void tearDown() {
