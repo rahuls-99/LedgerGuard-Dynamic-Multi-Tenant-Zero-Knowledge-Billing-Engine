@@ -73,9 +73,7 @@ class SignatureVerificationFilterTest {
         props.setNonceTtlSeconds(600);
         props.setMaxBodyBytes(maxBodyBytes);
         props.setKeyCacheSeconds(30);
-        ProtectedEndpointMatcher matcher = new ProtectedEndpointMatcher(
-                List.of("POST /api/ledger/transactions", "POST /api/ledger/charge")
-        );
+        ProtectedEndpointMatcher matcher = new ProtectedEndpointMatcher();
         NamedParameterJdbcTemplate namedJdbc = mock(NamedParameterJdbcTemplate.class);
         KeyResolver keyResolver = new KeyResolver(namedJdbc, props, System::nanoTime) {
             @Override

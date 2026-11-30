@@ -1,10 +1,12 @@
 package com.ledgerguard.config;
 import com.ledgerguard.filter.RateLimitFilter;
 import com.ledgerguard.filter.RequestLoggingFilter;
+import com.ledgerguard.filter.TraceIdFilter;
 import com.ledgerguard.security.CustomAccessDeniedHandler;
 import com.ledgerguard.security.CustomAuthenticationEntryPoint;
 import com.ledgerguard.security.JwtAuthenticationFilter;
 import com.ledgerguard.security.signing.SignatureVerificationFilter;
+import java.util.List;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,23 +21,25 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import java.util.List;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
+    private final TraceIdFilter traceIdFilter;
     private final RequestLoggingFilter requestLoggingFilter;
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final RateLimitFilter rateLimitFilter;
     private final SignatureVerificationFilter signatureVerificationFilter;
     private final CustomAuthenticationEntryPoint authEntryPoint;
     private final CustomAccessDeniedHandler accessDeniedHandler;
-    public SecurityConfig(RequestLoggingFilter requestLoggingFilter,
+    public SecurityConfig(TraceIdFilter traceIdFilter,
+                          RequestLoggingFilter requestLoggingFilter,
                           JwtAuthenticationFilter jwtAuthFilter,
                           RateLimitFilter rateLimitFilter,
                           SignatureVerificationFilter signatureVerificationFilter,
                           CustomAuthenticationEntryPoint authEntryPoint,
                           CustomAccessDeniedHandler accessDeniedHandler) {
+        this.traceIdFilter = traceIdFilter;
         this.requestLoggingFilter = requestLoggingFilter;
         this.jwtAuthFilter = jwtAuthFilter;
         this.rateLimitFilter = rateLimitFilter;
@@ -66,8 +70,9 @@ public class SecurityConfig {
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(traceIdFilter, RequestLoggingFilter.class)
                 .addFilterBefore(requestLoggingFilter, JwtAuthenticationFilter.class)
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class)
                 .addFilterAfter(signatureVerificationFilter, RateLimitFilter.class);
         return http.build();
@@ -91,6 +96,7 @@ public class SecurityConfig {
                 "X-Org-Id",
                 "X-Tenant-ID",
                 "Idempotency-Key",
+                "X-Trace-Id",
                 "X-LG-Key-Id",
                 "X-LG-Timestamp",
                 "X-LG-Nonce",

@@ -1,4 +1,3 @@
-// File: backend/src/main/java/com/ledgerguard/security/signing/CachedBodyHttpServletRequest.java
 package com.ledgerguard.security.signing;
 
 import jakarta.servlet.ReadListener;
@@ -11,42 +10,33 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import org.jspecify.annotations.NonNull;
 
 public class CachedBodyHttpServletRequest extends HttpServletRequestWrapper {
 
-    private final byte[] body;
+    private final byte[] cachedBody;
 
-    public CachedBodyHttpServletRequest(HttpServletRequest request, byte[] body) {
+    public CachedBodyHttpServletRequest(HttpServletRequest request, byte[] cachedBody) {
         super(request);
-        this.body = body != null ? body : new byte[0];
+        this.cachedBody = cachedBody != null ? cachedBody : new byte[0];
     }
 
     public byte[] getCachedBody() {
-        return body;
-    }
-
-    @Override
-    public int getContentLength() {
-        return body.length;
-    }
-
-    @Override
-    public long getContentLengthLong() {
-        return body.length;
+        return cachedBody;
     }
 
     @Override
     public ServletInputStream getInputStream() {
-        ByteArrayInputStream bais = new ByteArrayInputStream(body);
+        ByteArrayInputStream byteStream = new ByteArrayInputStream(cachedBody);
         return new ServletInputStream() {
             @Override
             public int read() {
-                return bais.read();
+                return byteStream.read();
             }
 
             @Override
             public boolean isFinished() {
-                return bais.available() == 0;
+                return byteStream.available() == 0;
             }
 
             @Override
@@ -56,15 +46,27 @@ public class CachedBodyHttpServletRequest extends HttpServletRequestWrapper {
 
             @Override
             public void setReadListener(ReadListener readListener) {
-                // Synchronous wrapper
+                // Non-blocking listener not required for in-memory buffer
             }
         };
     }
 
     @Override
-    public BufferedReader getReader() throws IOException {
-        String enc = getCharacterEncoding();
-        Charset charset = (enc != null && !enc.isBlank()) ? Charset.forName(enc) : StandardCharsets.UTF_8;
+    public BufferedReader getReader() {
+        String encoding = getCharacterEncoding();
+        Charset charset = (encoding != null && !encoding.isBlank())
+                ? Charset.forName(encoding)
+                : StandardCharsets.UTF_8;
         return new BufferedReader(new InputStreamReader(getInputStream(), charset));
+    }
+
+    @Override
+    public int getContentLength() {
+        return cachedBody.length;
+    }
+
+    @Override
+    public long getContentLengthLong() {
+        return cachedBody.length;
     }
 }
