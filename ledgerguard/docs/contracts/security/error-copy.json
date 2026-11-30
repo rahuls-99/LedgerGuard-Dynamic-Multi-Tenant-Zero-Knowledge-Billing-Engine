@@ -1,0 +1,51 @@
+[
+  {
+    "code": "SIGNATURE_REQUIRED",
+    "title": "Signature Required",
+    "message": "Signature verification failed",
+    "steps": ["Attach X-LG-Key-Id, X-LG-Timestamp, X-LG-Nonce, and X-LG-Signature headers."],
+    "retryable": false
+  },
+  {
+    "code": "SIGNATURE_HEADER_MALFORMED",
+    "title": "Malformed Signature Header",
+    "message": "Signature verification failed",
+    "steps": ["Verify header counts, formatting, encoding, and empty query string."],
+    "retryable": false
+  },
+  {
+    "code": "SIGNATURE_TIMESTAMP_INVALID",
+    "title": "Invalid Signature Timestamp",
+    "message": "Signature verification failed",
+    "steps": ["Synchronize client clock with serverTime and retry with a fresh timestamp."],
+    "retryable": true
+  },
+  {
+    "code": "SIGNATURE_INVALID",
+    "title": "Invalid Signature",
+    "message": "Signature verification failed",
+    "steps": ["Ensure the key is active for the organization and sign the exact canonical request."],
+    "retryable": false
+  },
+  {
+    "code": "SIGNATURE_REPLAY",
+    "title": "Replayed Signature Nonce",
+    "message": "Signature verification failed",
+    "steps": ["Generate a new unique X-LG-Nonce and timestamp before retrying."],
+    "retryable": false
+  },
+  {
+    "code": "PAYLOAD_TOO_LARGE",
+    "title": "Payload Too Large",
+    "message": "Request body exceeds maximum allowed size",
+    "steps": ["Reduce request payload size within the configured limit."],
+    "retryable": false
+  },
+  {
+    "code": "SERVICE_UNAVAILABLE",
+    "title": "Signature Service Unavailable",
+    "message": "Signature verification temporarily unavailable",
+    "steps": ["Retry shortly after backoff."],
+    "retryable": true
+  }
+]

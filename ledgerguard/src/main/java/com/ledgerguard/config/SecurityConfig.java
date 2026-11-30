@@ -1,10 +1,10 @@
 package com.ledgerguard.config;
-
 import com.ledgerguard.filter.RateLimitFilter;
 import com.ledgerguard.filter.RequestLoggingFilter;
 import com.ledgerguard.security.CustomAccessDeniedHandler;
 import com.ledgerguard.security.CustomAuthenticationEntryPoint;
 import com.ledgerguard.security.JwtAuthenticationFilter;
+import com.ledgerguard.security.signing.SignatureVerificationFilter;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,32 +19,30 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
 import java.util.List;
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
     private final RequestLoggingFilter requestLoggingFilter;
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final RateLimitFilter rateLimitFilter;
+    private final SignatureVerificationFilter signatureVerificationFilter;
     private final CustomAuthenticationEntryPoint authEntryPoint;
     private final CustomAccessDeniedHandler accessDeniedHandler;
-
     public SecurityConfig(RequestLoggingFilter requestLoggingFilter,
                           JwtAuthenticationFilter jwtAuthFilter,
                           RateLimitFilter rateLimitFilter,
+                          SignatureVerificationFilter signatureVerificationFilter,
                           CustomAuthenticationEntryPoint authEntryPoint,
                           CustomAccessDeniedHandler accessDeniedHandler) {
         this.requestLoggingFilter = requestLoggingFilter;
         this.jwtAuthFilter = jwtAuthFilter;
         this.rateLimitFilter = rateLimitFilter;
+        this.signatureVerificationFilter = signatureVerificationFilter;
         this.authEntryPoint = authEntryPoint;
         this.accessDeniedHandler = accessDeniedHandler;
     }
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -70,18 +68,16 @@ public class SecurityConfig {
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(requestLoggingFilter, JwtAuthenticationFilter.class)
-                .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class);
-
+                .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class)
+                .addFilterAfter(signatureVerificationFilter, RateLimitFilter.class);
         return http.build();
     }
-
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter) {
         FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
         registration.setEnabled(false);
         return registration;
     }
-
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
@@ -94,12 +90,15 @@ public class SecurityConfig {
                 "Origin",
                 "X-Org-Id",
                 "X-Tenant-ID",
-                "Idempotency-Key"
+                "Idempotency-Key",
+                "X-LG-Key-Id",
+                "X-LG-Timestamp",
+                "X-LG-Nonce",
+                "X-LG-Signature"
         ));
         config.setExposedHeaders(List.of("Authorization", "X-Trace-Id", "Retry-After", "X-Idempotent-Replay"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
-
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;

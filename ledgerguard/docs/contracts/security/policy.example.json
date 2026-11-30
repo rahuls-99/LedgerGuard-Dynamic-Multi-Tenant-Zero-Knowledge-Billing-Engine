@@ -1,0 +1,12 @@
+{
+  "mode": "REPORT_ONLY",
+  "organizationRequiresSignature": true,
+  "nonceTtlSeconds": 630,
+  "keyCacheSeconds": 30,
+  "maxClockSkewSeconds": 300,
+  "protectedEndpoints": [
+    { "method": "POST", "path": "/api/ledger/transactions" },
+    { "method": "POST", "path": "/api/ledger/charge" },
+    { "method": "PUT", "path": "/api/billing/limits/{code}" }
+  ]
+}
