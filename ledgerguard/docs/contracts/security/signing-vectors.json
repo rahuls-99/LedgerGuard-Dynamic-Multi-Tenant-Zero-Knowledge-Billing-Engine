@@ -1,0 +1,66 @@
+{
+  "keyId": "key_01TEST",
+  "publicKeyFingerprint": "cac4f1773d8d524e2fdcf3adc369299072ff821b2d9d517392ddf4fc560857ec",
+  "vectors": [
+    {
+      "name": "json_post_valid",
+      "expectedValid": true,
+      "method": "POST",
+      "path": "/api/v1/ledger/post",
+      "rawQuery": "",
+      "timestamp": "1732896000",
+      "nonce": "nonce-1",
+      "keyId": "key_01TEST",
+      "contentType": "application/json",
+      "idempotencyKey": "idem-1",
+      "body": "{\"walletId\":\"w-1\",\"amount\":100}",
+      "expectedBodyHash": "4ab4608e3b94668d36fffbb9f2a0929fe2935e1990667f2616f7ebf5e3eca093",
+      "signature": "k9yOLy93Xb4LSli0TtS2epL_RNl1_tBGQHNsnmfC-fVKjZV7oPHQG-jKdrnUi0ax3iymApWMt76X5wUQBAuKp7FLQ9bL_204o9WI1RHGLvUfKBLcmxevsIYqwlKovxAQmfphVy7MzQu4PzXVkO-jVhrjzDApnAqUOJQW6RcPRgABrfuNgpLlRgjH4ThsD5kcEzg_GZIOLwGuLSS_JCkc_rBnbYaW2L3520to1iqDvzRLF1PmEhXzoA3M8Vj2GXh4rYRMOnbGP9YR8ELZaz2TrTp3og219jJdcW1zEeoANs4kt2ikp1GkSkb8p0MWfu4F33cAG1daVbgkhwVLnBhp3cZg1FUrMywteQm4oZ3lSysXOxKj0VyWJrzWkS_BR60EUuueA7matWkF5BArXLyNh8k7zI3qSls48ZMgnmJU4jlZq8ceWU4inhnbyHqU0_yerhASRUmAJkj8mTsZiQDp6-lQiqIXi3KqzxlncPoOTgPO80SFkS8H4T4z0ea1JIiV"
+    },
+    {
+      "name": "empty_body_get_valid",
+      "expectedValid": true,
+      "method": "GET",
+      "path": "/api/v1/wallets",
+      "rawQuery": "",
+      "timestamp": "1732896000",
+      "nonce": "nonce-2",
+      "keyId": "key_01TEST",
+      "contentType": "",
+      "idempotencyKey": "",
+      "body": "",
+      "expectedBodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "TzoYNDUdurBhD5U6PPBIjHMD6zz8Xhikrl1hyjku5B97W2HRi42nhopnA3Q3ckyv_f6DeV2G1y1rgMaZ7BfOmdNeov7g0q_AVwIOzLr2Kw8groKH-o9JRUGet21gY2EOtxeOb85yoHJ8B8p4RJ-eFvRn-_oKJewQh_4TXJW_e9mN61YUxMEyZrkZL4WlINJeF1jEb8PbPpNcXwlyX6u65jO1cixKsMUcV7R-Ql_UVxYeHc3U5h-YjmpmoG9jCl1JvXoBgR4sYsZnhkgXI1DRmSyDrk-9BFkaB3DH7nOU4xXZLx4DPXQf-zGgZk9E-80DbT3Klj15g6eJIDpC_zWyiGX_m7bs5hqd0Yfk04nHIxJKYdZ_vbwf5822CMaFdUPseRgQatT6BGIIyQ2fe8CUM5bc_u9_UZ4Lqkh4zaDuVxuDDgJHtvF5ML9LxOlY3ARbQTBApIozUcapqiyhH3dm9w8nt39y_PYM-bbE5RGwAxy8U96NFZRKOE6AianjBY82"
+    },
+    {
+      "name": "utf8_hindi_rupee_and_query_valid",
+      "expectedValid": true,
+      "method": "POST",
+      "path": "/api/v1/ledger/post",
+      "rawQuery": "limit=10&sort=asc",
+      "timestamp": "1732896000",
+      "nonce": "nonce-3",
+      "keyId": "key_01TEST",
+      "contentType": "application/json; charset=utf-8",
+      "idempotencyKey": "idem-3",
+      "body": "{\"note\":\"₹500 नमस्ते\"}",
+      "expectedBodyHash": "935435fc625c2323b2befbb160ea1ec8af1a75ad2b0a9d0f321b5a174812da9f",
+      "signature": "rpRGlE5fKGOagvYMfvAqVytrpXHqGF2quOda8c4xN7ufHdGd_JnyzElA485nLydoZaTy878feqO3RLqjOwMminJu1dmNtyeSFCuhXHTJMX3RtdMjaR3AG95Z_OiF1sDz-qWLMIP1Z6jV9sCp5F7oMwi79P1YgSWfdnJHEw3GTUjC-_8w-zsUe465dck5x4-aZfWptgEftd4eDOKlBlZeVpE0rPizHPoKn59XfBmNNK8vLLMliFBFdwoLDRzs_4h3G3nqnEb-5hdSbA_DmQAL3T7hoCj85oL6K_xtysgk-zvhw3Ii6G0ApPcy8AfHxK2CiLPNlLenItdYzAoikGbSsj8wkEiNhx0Fi_FY4BatFvUDEMfcFzgPCjShZnw2exVtyY98qBIeLx7TEN1FaTCmzKVqAKqkjZDp1a8F5S9Qjz_Dj1F1Qu9tT1GePXntwSQ97LrNYgAvcicKAaZrwEFlKnTYYNmUcvg4P0_dwkXNxtkISncIyTmO9relz6NzI6rl"
+    },
+    {
+      "name": "pss_signature_rejected",
+      "expectedValid": false,
+      "method": "POST",
+      "path": "/api/v1/ledger/post",
+      "rawQuery": "",
+      "timestamp": "1732896000",
+      "nonce": "nonce-1",
+      "keyId": "key_01TEST",
+      "contentType": "application/json",
+      "idempotencyKey": "idem-1",
+      "body": "{\"walletId\":\"w-1\",\"amount\":100}",
+      "expectedBodyHash": "4ab4608e3b94668d36fffbb9f2a0929fe2935e1990667f2616f7ebf5e3eca093",
+      "signature": "BXe6S17sS1nT-rOvNYEyI1rn0oBG3Sz8KcNofIw0J7gQXWttFfYESygpE-WvhKgba0te3IBwSXWtnTh7TIcYBD5MuivaNfd_kOMe6nSuiOFqe_06gzLltSVAJTalbRomuVhkYw-bgbLtEPK3KrL0pm6It3GgC52lVIqBAxj6uGLP32ZwVj4X-_Agj00EmBU_Z2VyNQPxhsWfy86XSWZFrxXXvY7cupUtXuXYfUnDK0Qof2RNAUZhwFsO_N3DXlXQ5cnP5PrlGIFBnhMO4dHZhPOyEwY6nUAQ7ELiO47nWGxfoRpAOu6HLhxDDgOohX7kd2abz0HMzNJ3E33oyiWGg48vxgKH3-7dTZzRplvl-Yv6nX2AUS6XC-TPi5RHbOejaYp9hJ44qSvnnE0AMxi2lc0chEHSKGmX_tUk0nrJ4LMnyU2wO98En-PQPedPHIHnSnmQH0rJmcwfGOEVJ9l1TKCykSClF5NdHaQDOKhUCqqYyU4X8lZ9AjmAZ0WOFuN6"
+    }
+  ]
+}
