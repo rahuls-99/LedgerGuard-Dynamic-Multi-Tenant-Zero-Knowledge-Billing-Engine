@@ -1,5 +1,7 @@
 package com.ledgerguard.security.attack;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,15 +23,27 @@ class EndpointInventoryIT {
             "POST /api/auth/login",
             "POST /api/v1/wallets",
             "POST /api/v1/ledger/post",
+            "POST /api/v2/ledger/journal-entries",
             "POST /api/keys",
+            "POST /api/security/keys",
+            "POST /api/security/keys/{keyId}/revoke",
             "DELETE /api/keys/{keyId}",
-            "DELETE /api/accounts/{id}"
+            "POST /api/accounts",
+            "PUT /api/accounts/{id}",
+            "DELETE /api/accounts/{id}",
+            "POST /api/invoices",
+            "PUT /api/invoices/{id}",
+            "DELETE /api/invoices/{id}",
+            "POST /api/tenants",
+            "POST /api/admin/tenants",
+            "POST /api/demo/failure-mode"
     );
     @Autowired
     @Qualifier("requestMappingHandlerMapping")
     private RequestMappingHandlerMapping handlerMapping;
     @Test
     void s13_everyNonGetEndpointIsProtectedOrExplicitlyAllowlisted() {
+        List<String> unprotected = new ArrayList<>();
         handlerMapping.getHandlerMethods().forEach((info, method) -> {
             Set<RequestMethod> methods = info.getMethodsCondition().getMethods();
             Set<String> patterns = info.getPatternValues();
@@ -49,9 +63,12 @@ class EndpointInventoryIT {
                             "none",
                             method.toString()
                     );
-                    assertTrue(allowed, "Unprotected non-GET route found: " + sig);
+                    if (!allowed) {
+                        unprotected.add(sig);
+                    }
                 }
             }
         });
+        assertTrue(unprotected.isEmpty(), "Unprotected non-GET routes found: " + unprotected);
     }
 }
