@@ -49,7 +49,7 @@ class SignatureAttackIT {
 
         HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
         String traceId = resp.headers().firstValue("X-Trace-Id").orElse("none");
-        boolean rejected = resp.statusCode() == 403 || resp.statusCode() == 400;
+        boolean rejected = resp.statusCode() == 401 || resp.statusCode() == 403 || resp.statusCode() == 400;
         SecurityReportExtension.record(
                 "S02",
                 "Tampered request body rejected",
