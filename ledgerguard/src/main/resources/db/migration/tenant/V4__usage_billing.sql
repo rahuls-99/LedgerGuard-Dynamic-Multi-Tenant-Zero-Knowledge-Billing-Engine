@@ -33,8 +33,27 @@ CREATE TABLE IF NOT EXISTS usage_daily (
     CONSTRAINT fk_daily_resource FOREIGN KEY (resource_code) REFERENCES resources(code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE INDEX idx_tx_created_status_type_amount
-    ON transactions (created_at, status, type, amount);
+SET @has_tx := (
+    SELECT COUNT(*)
+    FROM information_schema.tables
+    WHERE table_schema = DATABASE()
+      AND table_name = 'transactions'
+);
+SET @has_idx := (
+    SELECT COUNT(*)
+    FROM information_schema.statistics
+    WHERE table_schema = DATABASE()
+      AND table_name = 'transactions'
+      AND index_name = 'idx_tx_created_status_type_amount'
+);
+SET @sql := IF(
+    @has_tx > 0 AND @has_idx = 0,
+    'CREATE INDEX idx_tx_created_status_type_amount ON transactions (created_at, status, type, amount)',
+    'SELECT 1'
+);
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 
 INSERT IGNORE INTO resources (code, name, unit, unit_price, currency) VALUES
     ('API_CALLS', 'API calls', 'calls', 0.0004, 'INR'),

@@ -6,20 +6,22 @@ import com.ledgerguard.ledger.repository.WalletLedgerEntryRepository;
 import com.ledgerguard.ledger.repository.WalletRepository;
 import com.ledgerguard.ledger.state.TransactionStateService;
 import com.ledgerguard.multitenancy.TenantContext;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.dao.DataAccessException;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
 import java.math.BigDecimal;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import javax.sql.DataSource;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
 @ActiveProfiles("test")
@@ -31,11 +33,16 @@ class LedgerPostingServiceTest {
     @Autowired private WalletLedgerEntryRepository entryRepository;
     @Autowired private TestFailureInjector failureInjector;
     @Autowired private LedgerInvariants invariants;
-    @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired @Qualifier("dataSource") private DataSource routingDataSource;
+    private JdbcTemplate jdbcTemplate;
     @BeforeEach
     void setUp() {
+        this.jdbcTemplate = new JdbcTemplate(routingDataSource);
         TenantContext.setTenantId("alpha");
         failureInjector.clear();
+        if (walletRepository.findSystemWalletByCurrencyAndPrefix("INR", "sys-rev-").isEmpty()) {
+            walletRepository.saveAndFlush(new Wallet("sys-rev-inr", "system", "INR", new BigDecimal("1000000.00"), true));
+        }
         jdbcTemplate.update("UPDATE billing_limits SET limit_value = 5000000.0000, enforced = 1 WHERE code IN ('MONTHLY_CHARGE_AMOUNT', 'DAILY_CHARGE_AMOUNT')");
         jdbcTemplate.update("UPDATE billing_limits SET limit_value = 100000.0000, enforced = 1 WHERE code = 'MAX_CHARGE_AMOUNT'");
         jdbcTemplate.update("DELETE FROM spend_counters");

@@ -1,16 +1,16 @@
 package com.ledgerguard.ledger;
 import com.ledgerguard.multitenancy.TenantContext;
+import java.math.BigDecimal;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 @Component
 public class LedgerInvariants {
     private final JdbcTemplate jdbcTemplate;
-    public LedgerInvariants(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+    public LedgerInvariants(@Qualifier("dataSource") DataSource routingDataSource) {
+        this.jdbcTemplate = new JdbcTemplate(routingDataSource);
     }
     public void assertAll(String tenant) {
         String prev = TenantContext.getTenantId();

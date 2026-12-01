@@ -2,6 +2,7 @@ package com.ledgerguard.ledger;
 import com.ledgerguard.ledger.entity.LedgerTransaction;
 import com.ledgerguard.ledger.entity.TransactionStatus;
 import com.ledgerguard.ledger.entity.TransactionType;
+import com.ledgerguard.ledger.entity.Wallet;
 import com.ledgerguard.ledger.recovery.PendingTransactionRecoveryJob;
 import com.ledgerguard.ledger.repository.LedgerTransactionRepository;
 import com.ledgerguard.ledger.repository.WalletLedgerEntryRepository;
@@ -9,6 +10,9 @@ import com.ledgerguard.ledger.repository.WalletRepository;
 import com.ledgerguard.ledger.state.TransactionStateService;
 import com.ledgerguard.multitenancy.TenantContext;
 import com.ledgerguard.multitenancy.TenantFilter;
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,9 +24,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -46,6 +47,17 @@ class LedgerApiAndRecoveryTest {
                 .addFilters(tenantFilter)
                 .apply(springSecurity())
                 .build();
+        TenantContext.setTenantId("alpha");
+        try {
+            if (walletRepository.findSystemWalletByCurrencyAndPrefix("INR", "sys-rev-").isEmpty()) {
+                walletRepository.saveAndFlush(new Wallet("sys-rev-inr", "system", "INR", new BigDecimal("1000000.00"), true));
+            }
+            if (!walletRepository.existsById("w-state-test")) {
+                walletRepository.saveAndFlush(new Wallet("w-state-test", "u1", "INR", new BigDecimal("100.00"), false));
+            }
+        } finally {
+            TenantContext.clear();
+        }
     }
     @AfterEach
     void tearDown() {
