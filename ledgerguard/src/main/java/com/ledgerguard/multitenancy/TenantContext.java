@@ -1,10 +1,18 @@
 package com.ledgerguard.multitenancy;
 
-public class TenantContext {
+public final class TenantContext {
+
     private static final ThreadLocal<String> CURRENT_TENANT = new ThreadLocal<>();
 
+    private TenantContext() {
+    }
+
     public static void setTenantId(String tenantId) {
-        CURRENT_TENANT.set(tenantId);
+        if (tenantId == null || tenantId.isBlank()) {
+            CURRENT_TENANT.remove();
+        } else {
+            CURRENT_TENANT.set(tenantId.trim());
+        }
     }
 
     public static String getTenantId() {
