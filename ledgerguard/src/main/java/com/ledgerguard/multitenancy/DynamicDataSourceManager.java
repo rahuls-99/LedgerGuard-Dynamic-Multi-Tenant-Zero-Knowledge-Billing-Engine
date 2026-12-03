@@ -27,7 +27,6 @@ public class DynamicDataSourceManager {
         return routingDataSource;
     }
 
-    // नए या मौजूदा Tenant के लिए डायनामिक HikariCP Pool बनाना
     public void addTenantDataSource(Tenant tenant) {
         if (targetDataSources.containsKey(tenant.getTenantId())) {
             return;
@@ -37,11 +36,11 @@ public class DynamicDataSourceManager {
         config.setUsername(tenant.getDbUsername());
         config.setPassword(tenant.getDbPassword());
         config.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        config.setMaximumPoolSize(5); // हर Tenant के लिए अधिकतम 5 कनेक्शन
+        config.setMaximumPoolSize(5);
         config.setPoolName("HikariPool-" + tenant.getTenantId());
 
         HikariDataSource tenantDs = new HikariDataSource(config);
         targetDataSources.put(tenant.getTenantId(), tenantDs);
-        routingDataSource.afterPropertiesSet(); // Router को अपडेट करें
+        routingDataSource.afterPropertiesSet();
     }
 }
