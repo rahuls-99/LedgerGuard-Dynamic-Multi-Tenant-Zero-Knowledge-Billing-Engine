@@ -1,10 +1,10 @@
 package com.ledgerguard.config;
 import com.fasterxml.jackson.core.StreamReadConstraints;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 @Configuration
 public class StrictJsonConfig {
     @Bean
@@ -17,8 +17,8 @@ public class StrictJsonConfig {
         return new BeanPostProcessor() {
             @Override
             public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
-                if (bean instanceof MappingJackson2HttpMessageConverter converter) {
-                    converter.getObjectMapper().getFactory().setStreamReadConstraints(constraints);
+                if (bean instanceof ObjectMapper objectMapper) {
+                    objectMapper.getFactory().setStreamReadConstraints(constraints);
                 }
                 return bean;
             }
