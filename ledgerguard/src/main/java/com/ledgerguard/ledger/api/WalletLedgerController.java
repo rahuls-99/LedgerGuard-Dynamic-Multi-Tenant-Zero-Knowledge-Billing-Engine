@@ -102,21 +102,22 @@ public class WalletLedgerController {
         if (existingOpt.isPresent()) {
             LedgerTransaction existing = existingOpt.get();
             if (existing.getRequestHash() != null && !existing.getRequestHash().equals(requestHash)) {
-                return ResponseEntity.status(HttpStatus.CONFLICT)
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                         .body(Map.of("error", "IDEMPOTENCY_PAYLOAD_MISMATCH", "idempotencyKey", cleanKey));
             }
             BigDecimal balanceAfter = walletRepository.findById(existing.getWalletId())
                     .map(Wallet::getBalance)
                     .orElse(BigDecimal.ZERO);
-            return ResponseEntity.ok(new PostLedgerResponse(
-                    existing.getTransactionId(),
-                    existing.getStatus(),
-                    existing.getFailureReason(),
-                    balanceAfter,
-                    true
-            ));
+            return ResponseEntity.ok()
+                    .header("X-Idempotent-Replay", "true")
+                    .body(new PostLedgerResponse(
+                            existing.getTransactionId(),
+                            existing.getStatus(),
+                            existing.getFailureReason(),
+                            balanceAfter,
+                            true
+                    ));
         }
-
         String txId = "TXN-" + UUID.randomUUID().toString().substring(0, 8);
         try {
             LedgerTransaction pendingTx = new LedgerTransaction();
@@ -132,19 +133,21 @@ public class WalletLedgerController {
         } catch (DataIntegrityViolationException ex) {
             LedgerTransaction raceExisting = transactionRepository.findByIdempotencyKey(cleanKey).orElseThrow();
             if (raceExisting.getRequestHash() != null && !raceExisting.getRequestHash().equals(requestHash)) {
-                return ResponseEntity.status(HttpStatus.CONFLICT)
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                         .body(Map.of("error", "IDEMPOTENCY_PAYLOAD_MISMATCH", "idempotencyKey", cleanKey));
             }
             BigDecimal balanceAfter = walletRepository.findById(raceExisting.getWalletId())
                     .map(Wallet::getBalance)
                     .orElse(BigDecimal.ZERO);
-            return ResponseEntity.ok(new PostLedgerResponse(
-                    raceExisting.getTransactionId(),
-                    raceExisting.getStatus(),
-                    raceExisting.getFailureReason(),
-                    balanceAfter,
-                    true
-            ));
+            return ResponseEntity.ok()
+                    .header("X-Idempotent-Replay", "true")
+                    .body(new PostLedgerResponse(
+                            raceExisting.getTransactionId(),
+                            raceExisting.getStatus(),
+                            raceExisting.getFailureReason(),
+                            balanceAfter,
+                            true
+                    ));
         }
 
         PostingResult result = postingService.post(new PostingCommand(
