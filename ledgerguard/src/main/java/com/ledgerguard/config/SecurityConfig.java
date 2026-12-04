@@ -63,7 +63,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/health", "/error",
                                 "/api/v1/system/health",
-                                "/actuator/health",
+                                "/actuator/health", "/actuator/health/**", "/actuator/health/**",
                                 "/api/auth/login",
                                 "/api/real-auth/login",
                                 "/api/admin/tenants/**",

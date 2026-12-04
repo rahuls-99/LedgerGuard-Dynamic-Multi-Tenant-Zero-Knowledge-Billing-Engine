@@ -32,7 +32,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
         return path.equals("/api/health")
                 || path.equals("/api/v1/system/health")
-                || path.equals("/actuator/health")
+                || path.equals("/actuator/health") || path.startsWith("/actuator/health/")
                 || path.startsWith("/api/auth/")
                 || path.equals("/api/real-auth/login")
                 || path.startsWith("/api/admin/tenants")
