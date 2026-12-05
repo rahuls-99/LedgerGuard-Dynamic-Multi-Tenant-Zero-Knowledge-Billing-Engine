@@ -116,7 +116,7 @@ class LedgerEndToEndIT {
         assertThat(resp.headers().firstValue("Cache-Control")).isPresent();
 
         Map<String, Object> body = parseMap(resp.body());
-        Map<String, Object> data = (Map<String, Object>) body.get("data");
+        Map<String, Object> data = extractDataMap(body.get("data"));
         assertThat(new BigDecimal(String.valueOf(data.get("balanceAfter")))).isEqualByComparingTo("750.00");
     }
 
@@ -199,8 +199,8 @@ class LedgerEndToEndIT {
         assertThat(parseMap(r1.body()).get("code")).isEqualTo("INSUFFICIENT_FUNDS");
         assertThat(r2.statusCode()).isEqualTo(422);
         assertThat(r2.headers().firstValue("Idempotent-Replayed")).contains("true");
-        Map<String, Object> d1 = (Map<String, Object>) parseMap(r1.body()).get("data");
-        Map<String, Object> d2 = (Map<String, Object>) parseMap(r2.body()).get("data");
+        Map<String, Object> d1 = extractDataMap(parseMap(r1.body()).get("data"));
+        Map<String, Object> d2 = extractDataMap(parseMap(r2.body()).get("data"));
         assertThat(d2.get("transactionId")).isEqualTo(d1.get("transactionId"));
         assertThat(d2.get("balanceAfter")).isNull();
     }
@@ -282,6 +282,9 @@ class LedgerEndToEndIT {
         return httpClient.send(req, HttpResponse.BodyHandlers.ofString());
     }
 
+    private Map<String, Object> extractDataMap(Object rawData) {
+        return objectMapper.convertValue(rawData, new TypeReference<>() {});
+    }
     private Map<String, Object> parseMap(String json) throws Exception {
         return objectMapper.readValue(json, new TypeReference<>() {});
     }
