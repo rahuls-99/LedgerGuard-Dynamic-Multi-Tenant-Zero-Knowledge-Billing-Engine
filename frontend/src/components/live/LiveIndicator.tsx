@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react';
+﻿
+import React, { useEffect, useState } from 'react';
 import {
     getLiveStateInfo,
     type LiveState,
@@ -22,6 +23,24 @@ export const LiveIndicator: React.FC<LiveIndicatorProps> = ({
 }) => {
     const [detailsOpen, setDetailsOpen] = useState(false);
     const info = getLiveStateInfo(state);
+
+    useEffect(() => {
+        if (!detailsOpen) {
+            return;
+        }
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setDetailsOpen(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [detailsOpen]);
 
     const canRetry =
         (state === 'failed' ||
