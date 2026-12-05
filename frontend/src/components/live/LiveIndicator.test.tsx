@@ -100,3 +100,19 @@ describe('LiveIndicator', () => {
         expect(screen.getByRole('status')).toBeInTheDocument();
     });
 });
+    it('closes the details panel when Escape is pressed', () => {
+        render(<LiveIndicator state="offline" />);
+
+        const trigger = screen.getByRole('button', {
+            name: /Offline/,
+        });
+
+        fireEvent.click(trigger);
+
+        expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.keyDown(document, { key: 'Escape' });
+
+        expect(trigger).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    });
