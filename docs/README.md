@@ -1,6 +1,6 @@
 # LedgerGuard Documentation Index
 
-**Last updated:** Day 21
+**Last updated:** 7 December 2026
 **Owner:** Rachana
 
 ## Project documentation
@@ -55,4 +55,20 @@ Add new documents to this index. Keep each technical fact in its authoritative s
 - [Responsive and Mobile Checklist](RESPONSIVE_CHECKLIST.md)
 - [Week 4 Testing Evidence](screenshots/week4/INDEX.md)
 
-The Chromium responsive suite passed 67 of 67 tests. Firefox, WebKit, Edge and physical-device verification remain pending. See the individual reports for exact testing status.
+The Chromium responsive suite passed 70 of 70 tests. Firefox, WebKit, Edge and physical-device verification remain pending. See the individual reports for exact testing status.
+
+## Day 26 — Final UI Polish
+
+**Owner:** Rachana
+**Date:** December 7, 2026
+
+- [UI Polish Rubric](UI_POLISH_RUBRIC.md)
+- [UI Polish Report](UI_POLISH_REPORT.md)
+- [Copy Deck](COPY_DECK.md)
+- [Design System](DESIGN_SYSTEM.md)
+- [Component State Matrix](COMPONENT_STATE_MATRIX.md)
+- [Contrast Audit](CONTRAST_AUDIT.md)
+- [Accessibility Report](ACCESSIBILITY_REPORT.md)
+- [Token Audit Script](../frontend/scripts/token-audit.ps1)
+
+The initial UI polish batch is committed. Automated lint, build and Vitest checks passed. Full token, component-state and manual accessibility verification remain in progress.
