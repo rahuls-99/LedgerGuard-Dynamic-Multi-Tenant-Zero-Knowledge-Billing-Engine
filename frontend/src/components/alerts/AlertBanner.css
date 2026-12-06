@@ -9,8 +9,8 @@
   box-sizing: border-box;
   border: 1px solid var(--alert-border);
   border-left: 5px solid var(--alert-accent);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
   color: var(--alert-text);
   background: var(--alert-bg);
   overflow-wrap: anywhere;
