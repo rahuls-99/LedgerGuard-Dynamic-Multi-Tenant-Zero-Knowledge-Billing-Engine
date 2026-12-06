@@ -1,3 +1,4 @@
+
 import { useEffect, useId, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
@@ -13,6 +14,8 @@ interface ConfirmModalProps {
     onCancel: () => void;
     loading?: boolean;
     variant?: 'default' | 'danger';
+    warning?: string;
+    confirmDisabled?: boolean;
 }
 
 export function ConfirmModal({
@@ -25,6 +28,8 @@ export function ConfirmModal({
     onCancel,
     loading = false,
     variant = 'default',
+    warning = 'Please check the amount. This action will move money.',
+    confirmDisabled = false,
 }: ConfirmModalProps) {
     const dialogRef = useRef<HTMLDivElement>(null);
     const cancelButtonRef = useRef<HTMLButtonElement>(null);
@@ -34,9 +39,7 @@ export function ConfirmModal({
     useFocusTrap(dialogRef, open, cancelButtonRef);
 
     useEffect(() => {
-        if (!open) {
-            return;
-        }
+        if (!open) return;
 
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -47,26 +50,17 @@ export function ConfirmModal({
     }, [open]);
 
     useEffect(() => {
-        if (!open || loading) {
-            return;
-        }
+        if (!open || loading) return;
 
         const handleEscape = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                onCancel();
-            }
+            if (event.key === 'Escape') onCancel();
         };
 
         document.addEventListener('keydown', handleEscape);
-
-        return () => {
-            document.removeEventListener('keydown', handleEscape);
-        };
+        return () => document.removeEventListener('keydown', handleEscape);
     }, [open, loading, onCancel]);
 
-    if (!open) {
-        return null;
-    }
+    if (!open) return null;
 
     const handleBackdropClick = (
         event: React.MouseEvent<HTMLDivElement>
@@ -101,9 +95,11 @@ export function ConfirmModal({
                     {summary}
                 </div>
 
-                <p className="confirm-modal__warning">
-                    Please check the amount. This action will move money.
-                </p>
+                {warning && (
+                    <p className="confirm-modal__warning">
+                        {warning}
+                    </p>
+                )}
 
                 <div className="confirm-modal__actions">
                     <button
@@ -120,7 +116,7 @@ export function ConfirmModal({
                         type="button"
                         className="confirm-modal__confirm"
                         onClick={onConfirm}
-                        disabled={loading}
+                        disabled={loading || confirmDisabled}
                     >
                         {loading && (
                             <span

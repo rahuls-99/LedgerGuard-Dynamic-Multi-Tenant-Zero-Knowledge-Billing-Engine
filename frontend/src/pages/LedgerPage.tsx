@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import CopyableValue from "../components/security/CopyableValue";
 
 export default function LedgerPage() {
   const { user } = useAuth();
@@ -9,6 +10,7 @@ export default function LedgerPage() {
   const [invoices, setInvoices] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [traceId, setTraceId] = useState("");
 
   useEffect(() => {
     if (!user?.orgId) {
@@ -23,6 +25,7 @@ export default function LedgerPage() {
       try {
         setLoading(true);
         setError("");
+        setTraceId("");
 
         const response = await api.get("/invoices", {
           headers: {
@@ -37,11 +40,14 @@ export default function LedgerPage() {
       } catch (error: unknown) {
         if (!cancelled) {
           const err = error as {
+            traceId?: string;
             response?: {
               status?: number;
+              headers?: Record<string, unknown>;
               data?: {
                 message?: string;
                 error?: string;
+                traceId?: string;
               };
             };
           };
@@ -50,6 +56,17 @@ export default function LedgerPage() {
           const message =
             err.response?.data?.message ||
             err.response?.data?.error;
+
+          const responseTraceId =
+            err.response?.headers?.["x-trace-id"];
+
+          setTraceId(
+            err.traceId ||
+            err.response?.data?.traceId ||
+            (typeof responseTraceId === "string"
+              ? responseTraceId
+              : "")
+          );
 
           if (status === 401) {
             setError("Session expired. Please login again.");
@@ -78,7 +95,7 @@ export default function LedgerPage() {
       }
     };
 
-    fetchInvoices();
+    void fetchInvoices();
 
     return () => {
       cancelled = true;
@@ -95,12 +112,21 @@ export default function LedgerPage() {
         <h2>Transaction Ledger</h2>
         <p>View and manage your transactions here.</p>
 
-        {loading && <p>Loading invoices...</p>}
+        {loading && <p role="status">Loading invoices...</p>}
 
         {error && (
-          <p role="alert">
-            {error}
-          </p>
+          <div role="alert">
+            <p>{error}</p>
+            {traceId && (
+              <p>
+                Trace ID:{" "}
+                <CopyableValue
+                  value={traceId}
+                  label="trace ID"
+                />
+              </p>
+            )}
+          </div>
         )}
 
         {invoices !== null && !loading && (
