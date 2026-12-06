@@ -1,0 +1,113 @@
+﻿.notification-panel {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 8px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100vw - 24px));
+    max-height: min(560px, 80vh);
+    overflow: hidden;
+    border: 1px solid var(--notification-border, #e5e7eb);
+    border-radius: 12px;
+    background: var(--notification-panel-bg, #ffffff);
+    color: var(--notification-text, #172033);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 16%);
+}
+
+.notification-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid var(--notification-border, #e5e7eb);
+}
+
+.notification-panel__header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.notification-panel__header button,
+.notification-panel__actions button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.notification-panel__header button {
+    font-size: 24px;
+}
+
+.notification-panel__header button:hover,
+.notification-panel__actions button:not(:disabled):hover {
+    background: var(--notification-hover, #f1f5f9);
+}
+
+.notification-panel__header button:focus-visible,
+.notification-panel__actions button:focus-visible {
+    outline: 3px solid var(--notification-focus, #2563eb);
+    outline-offset: 2px;
+}
+
+.notification-panel__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--notification-border, #e5e7eb);
+}
+
+.notification-panel__actions button {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notification-panel__actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.notification-panel__list {
+    overflow-y: auto;
+}
+
+.notification-panel__empty {
+    margin: 0;
+    padding: 36px 20px;
+    color: var(--notification-muted, #64748b);
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .notification-panel {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 14px 14px 0 0;
+    }
+}
+
+@media (forced-colors: active) {
+    .notification-panel {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .notification-panel__header,
+    .notification-panel__actions {
+        border-color: CanvasText;
+    }
+}
