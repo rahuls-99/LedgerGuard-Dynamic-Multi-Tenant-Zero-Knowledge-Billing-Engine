@@ -1,3 +1,4 @@
+
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -17,6 +18,9 @@ import "./App.css";
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const LedgerPage = lazy(() => import("./pages/LedgerPage"));
 const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage"));
+const SecuritySettingsPage = lazy(
+  () => import("./pages/SecuritySettingsPage")
+);
 
 function App(): React.ReactElement {
   return (
@@ -49,6 +53,11 @@ function App(): React.ReactElement {
                 <Route
                   path="/analytics"
                   element={<AnalyticsPage />}
+                />
+
+                <Route
+                  path="/settings/security"
+                  element={<SecuritySettingsPage />}
                 />
               </Route>
 
