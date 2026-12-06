@@ -13,6 +13,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./ErrorBoundary";
 import ForbiddenPage from "./pages/ForbiddenPage";
 
+import { BannerProvider } from "./components/alerts/BannerProvider";
+import { BannerRegion } from "./components/alerts/BannerRegion";
+
 import "./App.css";
 
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
@@ -26,53 +29,57 @@ function App(): React.ReactElement {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <ErrorBoundary>
-          <Suspense
-            fallback={
-              <p className="loading-message">
-                Loading page...
-              </p>
-            }
-          >
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
+        <BannerProvider>
+          <ErrorBoundary>
+            <BannerRegion />
 
-              <Route path="/forbidden" element={<ForbiddenPage />} />
+            <Suspense
+              fallback={
+                <p className="loading-message">
+                  Loading page...
+                </p>
+              }
+            >
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
 
-              <Route element={<ProtectedRoute />}>
+                <Route path="/forbidden" element={<ForbiddenPage />} />
+
+                <Route element={<ProtectedRoute />}>
+                  <Route
+                    path="/dashboard"
+                    element={<DashboardPage />}
+                  />
+
+                  <Route
+                    path="/ledger"
+                    element={<LedgerPage />}
+                  />
+
+                  <Route
+                    path="/analytics"
+                    element={<AnalyticsPage />}
+                  />
+
+                  <Route
+                    path="/settings/security"
+                    element={<SecuritySettingsPage />}
+                  />
+                </Route>
+
                 <Route
-                  path="/dashboard"
-                  element={<DashboardPage />}
+                  path="/"
+                  element={<Navigate to="/dashboard" replace />}
                 />
 
                 <Route
-                  path="/ledger"
-                  element={<LedgerPage />}
+                  path="*"
+                  element={<Navigate to="/dashboard" replace />}
                 />
-
-                <Route
-                  path="/analytics"
-                  element={<AnalyticsPage />}
-                />
-
-                <Route
-                  path="/settings/security"
-                  element={<SecuritySettingsPage />}
-                />
-              </Route>
-
-              <Route
-                path="/"
-                element={<Navigate to="/dashboard" replace />}
-              />
-
-              <Route
-                path="*"
-                element={<Navigate to="/dashboard" replace />}
-              />
-            </Routes>
-          </Suspense>
-        </ErrorBoundary>
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </BannerProvider>
       </AuthProvider>
     </BrowserRouter>
   );
