@@ -293,3 +293,7 @@ These are project evaluation targets and must be validated through actual benchm
 ---
 
 **LedgerGuard – Secure Transactions. Isolated Data. Reliable Billing.**
+
+## Documentation Index
+
+See [docs/README.md](docs/README.md) for architecture, API contracts, design decisions, known limitations, accessibility information, and project evidence.
