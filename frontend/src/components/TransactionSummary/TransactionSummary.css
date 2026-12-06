@@ -3,7 +3,7 @@
     flex-direction: column;
     gap: 0;
     margin: 0;
-    padding: 16px;
+    padding: var(--spacing-md);
     border: 1px solid var(--border-color, #d1d5db);
     border-radius: 10px;
     background: var(--surface, #ffffff);
@@ -62,7 +62,7 @@
     }
 
     .transaction-summary__item {
-        gap: 8px;
+        gap: var(--spacing-sm);
     }
 
     .transaction-summary__item dt {

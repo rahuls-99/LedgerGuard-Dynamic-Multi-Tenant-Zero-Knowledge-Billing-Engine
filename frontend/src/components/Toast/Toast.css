@@ -14,7 +14,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 16px;
+  padding: var(--spacing-md);
   border: 1px solid var(--border);
   border-left: 5px solid;
   border-radius: var(--radius-md);

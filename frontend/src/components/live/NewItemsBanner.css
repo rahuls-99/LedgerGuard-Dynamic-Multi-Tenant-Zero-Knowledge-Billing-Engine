@@ -1,4 +1,4 @@
-﻿.new-items-banner {
+.new-items-banner {
     position: sticky;
     top: 0;
     z-index: 10;
@@ -22,7 +22,7 @@
 .new-items-banner__actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--spacing-sm);
 }
 
 .new-items-banner__actions button {
