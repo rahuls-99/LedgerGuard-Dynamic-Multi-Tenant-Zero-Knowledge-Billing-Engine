@@ -92,7 +92,9 @@ for (const route of [...publicRoutes, ...protectedRoutes]) {
         await page.goto(route);
         await page.locator('body').waitFor();
 
-        await expect(page).toHaveURL(new RegExp(`${route.replace('/', '\\/')}$`));
+        await expect(page).toHaveURL(
+          new RegExp(`${route.replace('/', '\\/')}$`),
+        );
 
         await expectNoHorizontalPageOverflow(page);
       });
@@ -129,5 +131,68 @@ test.describe('Responsive accessibility basics', () => {
       undersizedControls,
       `Interactive controls smaller than 24x24: ${JSON.stringify(undersizedControls)}`,
     ).toEqual([]);
+  });
+
+  test('keyboard focus is visible on the dashboard', async ({ page }) => {
+    await prepareAuthenticatedPage(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/dashboard');
+
+    const controls = page.locator(
+      'button:visible, a:visible, input:visible, select:visible, textarea:visible',
+    );
+
+    await expect(controls.first()).toBeVisible();
+    await controls.first().focus();
+    await page.keyboard.press('Tab');
+
+    const focusedElement = await page.evaluate(() => {
+      const element = document.activeElement;
+
+      if (!element) return null;
+
+      const style = window.getComputedStyle(element);
+
+      return {
+        isInteractive: element.matches(
+          'button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+        outlineStyle: style.outlineStyle,
+        outlineWidth: style.outlineWidth,
+      };
+    });
+
+    expect(focusedElement).not.toBeNull();
+    expect(focusedElement?.isInteractive).toBe(true);
+    expect(focusedElement?.outlineStyle).not.toBe('none');
+    expect(parseFloat(focusedElement?.outlineWidth ?? '0')).toBeGreaterThan(0);
+  });
+
+  test('reduced-motion preference is detected and respected', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/login');
+
+    const result = await page.evaluate(() => ({
+      preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollBehavior: window.getComputedStyle(
+        document.documentElement,
+      ).scrollBehavior,
+    }));
+
+    expect(result.preference).toBe(true);
+    expect(result.scrollBehavior).toBe('auto');
+  });
+
+  test('forced-colors preference is detected', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto('/login');
+
+    const forcedColorsActive = await page.evaluate(() =>
+      window.matchMedia('(forced-colors: active)').matches,
+    );
+
+    expect(forcedColorsActive).toBe(true);
   });
 });

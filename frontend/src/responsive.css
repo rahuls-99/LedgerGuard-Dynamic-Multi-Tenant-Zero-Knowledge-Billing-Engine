@@ -183,3 +183,15 @@ textarea {
     border: 1px solid ButtonText;
   }
 }
+/* Ensure keyboard focus remains visible across components */
+:focus-visible {
+  outline: 3px solid var(--accent, #7c3aed) !important;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
+  }
+}

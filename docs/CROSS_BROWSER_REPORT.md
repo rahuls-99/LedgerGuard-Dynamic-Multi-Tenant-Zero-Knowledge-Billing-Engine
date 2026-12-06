@@ -1,177 +1,56 @@
+# LedgerGuard Cross-Browser Test Report
 
-
-\# LedgerGuard Cross-Browser Test Report
-
-
-
-**Last updated:** Day 25 â€” December 6, 2026
-
+**Last updated:** Day 25 — December 6, 2026
 **Owner:** Rachana
+**Status:** Partial verification — testing incomplete
 
-**Status:** Partial verification â€” testing incomplete
+## 1. Test environment
 
+- Test framework: Playwright
+- Test file: `frontend/e2e/tests/responsive.spec.ts`
+- Local application: Vite development server
+- Local browser: Chromium
+- Automated browser projects: Chromium, Firefox, WebKit
+- Test scope: Responsive layout and accessibility basics
 
-
-\## 1. Test environment
-
-
-
-\- Test framework: Playwright
-
-\- Test file: `frontend/e2e/tests/responsive.spec.ts`
-
-\- Local application: Vite development server
-
-\- Browser project: Chromium
-
-\- Test scope: Responsive page overflow and minimum interactive target size
-
-
-
-\## 2. Automated test results
-
-
+## 2. Latest local automated test results
 
 | Browser | Tests passed | Tests failed | Status |
-
 |---|---:|---:|---|
-
-| Chromium | 67 | 0 | Passed |
-
-| Firefox | Not run | Not run | Browser binary unavailable |
-
-| WebKit | Not run | Not run | Browser binary unavailable |
-
+| Chromium | 70 | 0 | Passed |
+| Firefox | Not run locally | Not run locally | Browser binary unavailable |
+| WebKit | Not run locally | Not run locally | Browser binary unavailable |
 | Microsoft Edge | Not run | Not run | Not tested |
 
+### Chromium details
 
-
-\### Chromium details
-
-
-
-All 67 configured Chromium tests passed.
-
-
+All 70 configured Chromium tests passed.
 
 Coverage included:
 
+- Six application routes
+- Eleven viewport sizes, including 320×568 through 1920×1080
+- Landscape viewport 844×390
+- No horizontal page overflow at tested viewports
+- Minimum 24×24 CSS-pixel size for visible interactive controls on Dashboard
+- Keyboard focus visibility on Dashboard
+- Reduced-motion preference detection
+- Forced-colors preference detection
 
+Execution result: `70 passed (50.5s)`.
 
-\- Login
+## 3. Earlier CI cross-browser results
 
-\- Forbidden
+The earlier GitHub Actions run completed successfully for all three browser projects:
 
-\- Dashboard
+| Browser | Earlier CI tests | Result |
+|---|---:|---|
+| Chromium | 67 passed | Passed |
+| Firefox | 67 passed | Passed |
+| WebKit | 67 passed | Passed |
 
-\- Ledger
+These CI results cover the earlier 67-test version of the suite. The three additional accessibility checks have since been added and passed locally in Chromium. They still need to be rerun in Firefox and WebKit through CI.
 
-\- Analytics
+## 4. Browser installation limitations
 
-\- Security settings
-
-\- Responsive viewport sizes from 320Ã—568 through 1920Ã—1080
-
-\- Landscape viewport 844Ã—390
-
-\- Minimum 24Ã—24 CSS-pixel size for visible interactive controls on Dashboard
-
-
-
-Execution result: `67 passed (51.5s)`.
-
-
-
-\## 3. Browser installation limitations
-
-
-
-The installed Playwright browser directory contains:
-
-
-
-\- Chromium browser
-
-\- FFmpeg
-
-
-
-Firefox and WebKit browser binaries are not currently installed.
-
-
-
-The Chromium headless-shell download failed with a network connection reset. The regular Chromium executable was configured and successfully used for the test run.
-
-
-
-Firefox and WebKit results must remain marked **Not run** until their browser binaries are installed and tests execute successfully.
-
-
-
-\## 4. Physical-device verification
-
-
-
-| Device/browser | Status |
-
-|---|---|
-
-| iPhone Safari | Not run |
-
-| Android Chrome | Not run |
-
-| Real-device HTTPS testing | Not run |
-
-
-
-Playwright WebKit is not a substitute for testing Safari on a physical iPhone.
-
-
-
-\## 5. Known testing gaps
-
-
-
-The current automated suite does not yet establish:
-
-
-
-\- Full keyboard and focus visibility behavior on every page
-
-\- 44Ã—44 mobile touch-target compliance
-
-\- 200% and 400% zoom reflow
-
-\- Modal and date-picker behavior at 320px
-
-\- Chart resizing and touch interaction
-
-\- Three-banner layout behavior
-
-\- Reduced-motion and forced-colors behavior
-
-\- Screen-reader behavior
-
-\- Real-device keyboard and safe-area behavior
-
-\- Browser-specific streaming and clipboard behavior
-
-
-
-These items remain pending verification.
-
-
-
-\## 6. Conclusion
-
-
-
-Chromium responsive testing passed with 67 of 67 tests successful.
-
-
-
-This is a partial responsive verification result, not a declaration of full cross-browser compatibility. Firefox, WebKit, Edge, and physical-device testing remain outstanding.
-
-
-
-Untested features and browsers must not be reported as passed.
+The local Playwright browser directory
