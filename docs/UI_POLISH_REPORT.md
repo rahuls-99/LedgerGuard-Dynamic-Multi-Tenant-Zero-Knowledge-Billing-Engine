@@ -46,5 +46,39 @@ Improve frontend consistency, usability, accessibility and wording without intro
 
 | Vitest | 48 test files passed |
 
+\### Additional spacing token cleanup — 7 December 2026
 
+
+
+Replaced repeated hardcoded spacing values with existing design tokens across 12 CSS component files.
+
+
+
+\- `24px` padding → `var(--spacing-lg)`
+
+\- `16px` padding → `var(--spacing-md)`
+
+\- `8px` gap → `var(--spacing-sm)`
+
+\- Updated the token audit script to narrow candidate detection.
+
+
+
+\*\*Verification:\*\*
+
+\- Production build: passed
+
+\- Lint: passed, 0 errors and 5 existing warnings
+
+\- Vitest: 48 files, 339 tests passed
+
+\- `git diff --check`: passed
+
+\- Commit: `faddaf6`
+
+\- Push: successful
+
+
+
+Full token audit and manual accessibility verification remain in progress.
 
