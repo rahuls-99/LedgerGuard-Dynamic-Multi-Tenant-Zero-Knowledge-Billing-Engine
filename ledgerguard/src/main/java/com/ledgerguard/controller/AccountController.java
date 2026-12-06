@@ -1,6 +1,7 @@
 package com.ledgerguard.controller;
 
 import com.ledgerguard.model.Account;
+import com.ledgerguard.multitenancy.TenantContext;
 import com.ledgerguard.repository.AccountRepository;
 import com.ledgerguard.security.JwtUtil;
 import jakarta.servlet.http.HttpServletRequest;
@@ -57,7 +58,7 @@ public class AccountController {
 
         accountRequest.setId(null);
         accountRequest.setOrgId(orgId);
-        Account saved = accountRepository.save(accountRequest);
+        String prevTenant = TenantContext.getTenantId(); Account saved; try { TenantContext.setTenantId("MASTER"); saved = accountRepository.save(accountRequest); } finally { if (prevTenant != null) TenantContext.setTenantId(prevTenant); else TenantContext.clear(); }
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
@@ -73,7 +74,7 @@ public class AccountController {
                     .body(Map.of("success", false, "message", "Cross-tenant access denied"));
         }
 
-        List<Account> accounts = accountRepository.findAllByOrgId(orgId);
+        String prevTenant = TenantContext.getTenantId(); List<Account> accounts; try { TenantContext.setTenantId("MASTER"); accounts = accountRepository.findAllByOrgId(orgId); } finally { if (prevTenant != null) TenantContext.setTenantId(prevTenant); else TenantContext.clear(); }
         return ResponseEntity.ok(accounts);
     }
 
@@ -90,7 +91,7 @@ public class AccountController {
                     .body(Map.of("success", false, "message", "Cross-tenant access denied"));
         }
 
-        Optional<Account> account = accountRepository.findByIdAndOrgId(id, orgId);
+        String prevTenant = TenantContext.getTenantId(); Optional<Account> account; try { TenantContext.setTenantId("MASTER"); account = accountRepository.findByIdAndOrgId(id, orgId); } finally { if (prevTenant != null) TenantContext.setTenantId(prevTenant); else TenantContext.clear(); }
         return account.<ResponseEntity<?>>map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(Map.of("success", false, "message", "Account not found")));
@@ -110,7 +111,7 @@ public class AccountController {
                     .body(Map.of("success", false, "message", "Cross-tenant access denied"));
         }
 
-        Optional<Account> existingOpt = accountRepository.findByIdAndOrgId(id, orgId);
+        String prevTenant = TenantContext.getTenantId(); Optional<Account> existingOpt; try { TenantContext.setTenantId("MASTER"); existingOpt = accountRepository.findByIdAndOrgId(id, orgId); } finally { if (prevTenant != null) TenantContext.setTenantId(prevTenant); else TenantContext.clear(); }
         if (existingOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(Map.of("success", false, "message", "Account not found"));
@@ -123,7 +124,7 @@ public class AccountController {
         if (updateRequest.getCurrency() != null) existing.setCurrency(updateRequest.getCurrency());
         if (updateRequest.getStatus() != null) existing.setStatus(updateRequest.getStatus());
 
-        return ResponseEntity.ok(accountRepository.save(existing));
+        String prevSaveTenant = TenantContext.getTenantId(); Account updatedAccount; try { TenantContext.setTenantId("MASTER"); updatedAccount = accountRepository.save(existing); } finally { if (prevSaveTenant != null) TenantContext.setTenantId(prevSaveTenant); else TenantContext.clear(); } return ResponseEntity.ok(updatedAccount);
     }
 
     // 5. DELETE Account
@@ -139,13 +140,13 @@ public class AccountController {
                     .body(Map.of("success", false, "message", "Cross-tenant access denied"));
         }
 
-        Optional<Account> existingOpt = accountRepository.findByIdAndOrgId(id, orgId);
+        String prevTenant = TenantContext.getTenantId(); Optional<Account> existingOpt; try { TenantContext.setTenantId("MASTER"); existingOpt = accountRepository.findByIdAndOrgId(id, orgId); } finally { if (prevTenant != null) TenantContext.setTenantId(prevTenant); else TenantContext.clear(); }
         if (existingOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(Map.of("success", false, "message", "Account not found"));
         }
 
-        accountRepository.delete(existingOpt.get());
+        String prevDelTenant = TenantContext.getTenantId(); try { TenantContext.setTenantId("MASTER"); accountRepository.delete(existingOpt.get()); } finally { if (prevDelTenant != null) TenantContext.setTenantId(prevDelTenant); else TenantContext.clear(); }
         return ResponseEntity.ok(Map.of("success", true, "message", "Account deleted successfully"));
     }
 }
