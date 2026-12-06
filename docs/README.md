@@ -44,3 +44,15 @@
 Every project document must include a title, last updated date and owner.
 
 Add new documents to this index. Keep each technical fact in its authoritative source document and link to it instead of duplicating values.
+
+## Day 25 — Responsive and Cross-Browser Testing
+
+**Owner:** Rachana
+**Date:** December 6, 2026
+
+- [Browser Support Policy](BROWSER_SUPPORT.md)
+- [Cross-Browser Test Report](CROSS_BROWSER_REPORT.md)
+- [Responsive and Mobile Checklist](RESPONSIVE_CHECKLIST.md)
+- [Week 4 Testing Evidence](screenshots/week4/INDEX.md)
+
+The Chromium responsive suite passed 67 of 67 tests. Firefox, WebKit, Edge and physical-device verification remain pending. See the individual reports for exact testing status.

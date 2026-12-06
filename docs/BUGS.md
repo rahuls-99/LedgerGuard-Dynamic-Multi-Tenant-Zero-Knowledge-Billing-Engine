@@ -79,3 +79,23 @@ Backend implementation, database validation and isolation test corrections belon
 ## 6. Accuracy note
 
 The findings above are carried forward from an earlier investigation. Their current status must be confirmed before release or review sign-off.
+
+## Day 25 — Responsive Testing Notes
+
+**Date:** December 6, 2026
+**Owner:** Rachana
+
+### Confirmed automated result
+
+- Chromium responsive suite: 67 passed, 0 failed.
+- No horizontal overflow detected in the tested routes and viewport sizes.
+- Dashboard visible interactive controls passed the 24×24 CSS-pixel minimum-size assertion.
+
+### Outstanding verification — not confirmed defects
+
+- Firefox and WebKit browser binaries unavailable; tests not run.
+- Edge and physical iPhone Safari / Android Chrome testing not run.
+- 44×44 mobile target review and 200% / 400% zoom checks pending.
+- Modal/date-picker, reduced-motion, forced-colors and screen-reader checks pending.
+
+These are verification gaps, not confirmed application defects. Existing BUG-001 through BUG-005 records remain unchanged.
