@@ -104,7 +104,7 @@
 }
 
 .alert-banner__message {
-  margin-top: var(--spacing-);
+  margin-top: var(--spacing-sm);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -120,7 +120,7 @@
 }
 
 .alert-banner__steps li {
-  margin: var(--spacing-) 0;
+  margin: var(--spacing-sm) 0;
   line-height: 1.5;
 }
 
@@ -224,7 +224,7 @@
   }
 
   .alert-banner__details dd {
-    margin-bottom: var(--spacing-);
+    margin-bottom: var(--spacing-sm);
   }
 
   .alert-banner__actions {
@@ -290,7 +290,7 @@
 .technical-details__item {
   display: grid;
   grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
-  gap: var(--spacing-) 12px;
+  gap: var(--spacing-sm) 12px;
   padding: 6px 0;
   border-bottom: 1px solid currentColor;
 }
@@ -317,7 +317,7 @@
 .technical-details__item button {
   flex: 0 0 auto;
   min-height: 30px;
-  padding: var(--spacing-) 9px;
+  padding: var(--spacing-sm) 9px;
   border: 1px solid currentColor;
   border-radius: var(--radius-sm);
   color: inherit;
@@ -342,7 +342,7 @@
 .retry-countdown {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--spacing-xs);
   margin-top: 10px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -370,7 +370,7 @@
 @media (max-width: 400px) {
   .technical-details__item {
     grid-template-columns: 1fr;
-    gap: var(--spacing-);
+    gap: var(--spacing-sm);
   }
 }
 
@@ -423,7 +423,7 @@
 
 @media (max-width: 400px) {
   .banner-region {
-    padding: 6px var(--spacing-);
+    padding: 6px var(--spacing-sm);
   }
 }
 
@@ -438,4 +438,3 @@
     background: Canvas;
   }
 }
-

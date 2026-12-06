@@ -1,0 +1,106 @@
+\# LedgerGuard — Contrast Audit
+
+
+
+\*\*Last updated:\*\* 7 December 2026  
+
+\*\*Owner:\*\* Rachana  
+
+\*\*Status:\*\* Initial token-level audit
+
+
+
+\## 1. Contrast requirements
+
+
+
+\- Normal text: minimum 4.5:1.
+
+\- Large text: minimum 3:1.
+
+\- Meaningful UI components: minimum 3:1.
+
+
+
+\## 2. Light-theme results
+
+
+
+| Foreground | Background | Ratio | Normal text |
+
+|---|---|---:|---|
+
+| #6b6375 | #ffffff | 5.73:1 | Pass |
+
+| #08060d | #ffffff | 20.15:1 | Pass |
+
+| #666666 | #ffffff | 5.74:1 | Pass |
+
+| #166534 | #dcfce7 | 6.49:1 | Pass |
+
+| #991b1b | #fee2e2 | 6.80:1 | Pass |
+
+| #92400e | #fef3c7 | 6.37:1 | Pass |
+
+| #334155 | #e2e8f0 | 8.40:1 | Pass |
+
+| #aa3bff | #ffffff | 4.39:1 | Review |
+
+
+
+\## 3. Dark-theme results
+
+
+
+| Foreground | Background | Ratio | Normal text |
+
+|---|---|---:|---|
+
+| #9ca3af | #16171d | 7.04:1 | Pass |
+
+| #f3f4f6 | #16171d | 16.25:1 | Pass |
+
+| #a1a1aa | #16171d | 6.98:1 | Pass |
+
+| #bbf7d0 | #14532d | 7.52:1 | Pass |
+
+| #fecaca | #7f1d1d | 6.93:1 | Pass |
+
+| #fde68a | #78350f | 7.28:1 | Pass |
+
+| #e2e8f0 | #334155 | 8.40:1 | Pass |
+
+| #c084fc | #16171d | 6.77:1 | Pass |
+
+
+
+\## 4. Finding and recommendation
+
+
+
+The light-theme accent pair `#aa3bff` on white measures 4.39:1. It is below the normal-text requirement of 4.5:1, although it exceeds the 3:1 UI-component threshold.
+
+
+
+If this accent is used for normal-sized text, select a darker accessible token and verify it before changing the application.
+
+
+
+\## 5. Scope and limitations
+
+
+
+\- Ratios were calculated from the color tokens currently defined in `src/index.css`.
+
+\- Status foreground/background pairs were checked together.
+
+\- This is not a complete component-level contrast audit.
+
+\- Other CSS colors, opacity combinations, hover states, borders, icons and overlays still require review.
+
+\- No WCAG conformance claim is made from this partial audit.
+
+
+
+\*\*Overall status: Initial token pairs checked; component-level review pending.\*\*
+
