@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
     LimitMeter,
     LimitStatusChip,
@@ -14,10 +14,10 @@ export const LimitsDemo: React.FC = () => {
             <h3>Limit meter states</h3>
 
             <LimitMeter
-                label="Monthly billing � OK"
-                usedLabel="?4,000"
-                limitLabel="?10,000"
-                remainingLabel="?6,000"
+                label="Monthly billing - OK"
+                usedLabel="₹4,000"
+                limitLabel="₹10,000"
+                remainingLabel="₹6,000"
                 percentLabel="40%"
                 percentValue="40"
                 status="OK"
@@ -26,10 +26,10 @@ export const LimitsDemo: React.FC = () => {
             />
 
             <LimitMeter
-                label="Monthly billing � Warning"
-                usedLabel="?8,000"
-                limitLabel="?10,000"
-                remainingLabel="?2,000"
+                label="Monthly billing - Warning"
+                usedLabel="₹8,000"
+                limitLabel="₹10,000"
+                remainingLabel="₹2,000"
                 percentLabel="80%"
                 percentValue="80"
                 status="WARNING"
@@ -38,9 +38,9 @@ export const LimitsDemo: React.FC = () => {
             />
 
             <LimitMeter
-                label="Monthly billing � Exceeded"
-                usedLabel="?11,111"
-                limitLabel="?10,000"
+                label="Monthly billing   Exceeded"
+                usedLabel="₹11,111"
+                limitLabel="₹10,000"
                 percentLabel="111.11%"
                 percentValue="111.11"
                 status="EXCEEDED"
@@ -50,8 +50,8 @@ export const LimitsDemo: React.FC = () => {
 
             <LimitMeter
                 label="Blocked charges"
-                usedLabel="?10,000"
-                limitLabel="?10,000"
+                usedLabel="₹10,000"
+                limitLabel="₹10,000"
                 percentLabel="100%"
                 percentValue="100"
                 status="EXCEEDED"
@@ -62,8 +62,8 @@ export const LimitsDemo: React.FC = () => {
 
             <LimitMeter
                 label="Informational limit"
-                usedLabel="?500"
-                limitLabel="?2,000"
+                usedLabel="₹500"
+                limitLabel="₹2,000"
                 percentLabel="25%"
                 percentValue="25"
                 status="OK"
@@ -75,7 +75,7 @@ export const LimitsDemo: React.FC = () => {
             <LimitMeter
                 label="Invalid percentage example"
                 usedLabel="Unavailable"
-                limitLabel="?10,000"
+                limitLabel="₹10,000"
                 percentLabel="Unavailable"
                 percentValue="12.345"
                 status="WARNING"
@@ -96,7 +96,7 @@ export const LimitsDemo: React.FC = () => {
             <LimitMeter
                 label="Refreshing example"
                 usedLabel="?7,500"
-                limitLabel="?10,000"
+                limitLabel="₹10,000"
                 percentLabel="75%"
                 percentValue="75"
                 status="OK"
@@ -116,14 +116,14 @@ export const LimitsDemo: React.FC = () => {
             <h3>Limit cap row</h3>
             <LimitCapRow
                 label="Monthly transaction cap"
-                value="?50,000"
+                value="₹50,000"
                 description="Maximum allowed transaction amount this month"
                 enforced
             />
 
             <LimitCapRow
                 label="Suggested monthly cap"
-                value="?75,000"
+                value="₹75,000"
                 description="Informational guidance only"
                 enforced={false}
             />
