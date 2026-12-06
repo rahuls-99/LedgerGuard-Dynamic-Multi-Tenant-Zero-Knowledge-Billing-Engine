@@ -1,6 +1,13 @@
 
 import { defineConfig, devices } from '@playwright/test';
 
+const localChromium = {
+  launchOptions: {
+    executablePath:
+      'C:\\Users\\HP\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe',
+  },
+};
+
 export default defineConfig({
   testDir: './e2e/tests',
   testMatch: '**/responsive.spec.ts',
@@ -21,10 +28,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        launchOptions: {
-          executablePath:
-            'C:\\Users\\HP\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe',
-        },
+        ...(process.env.CI ? {} : localChromium),
       },
     },
     {
