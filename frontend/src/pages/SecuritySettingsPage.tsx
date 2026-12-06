@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSecurity } from '../hooks/useSecurity';
 import SecuritySettingsView from '../components/security/SecuritySettingsView';
 import '../components/security/security.css';
+import CopyableValue from '../components/security/CopyableValue';
 
 export default function SecuritySettingsPage() {
     const { hasRole } = useAuth();
@@ -36,7 +37,11 @@ export default function SecuritySettingsPage() {
                 <h1>Security Settings</h1>
                 <div role="alert">
                     <p>{error.message}</p>
-                    {error.traceId && <p>Trace ID: {error.traceId}</p>}
+                    {error.traceId && (
+    <p>
+        Trace ID: <CopyableValue value={error.traceId} label="trace ID" />
+    </p>
+)}
                     <button type="button" onClick={refresh}>
                         Retry
                     </button>

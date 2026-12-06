@@ -25,6 +25,19 @@ export interface SecurityErrorState {
     traceId?: string;
 }
 
+interface SecurityErrorResponse {
+    status?: number;
+    headers?: {
+        get?: (name: string) => unknown;
+        'x-trace-id'?: unknown;
+        'X-Trace-Id'?: unknown;
+    };
+    data?: {
+        code?: string;
+        traceId?: string;
+    };
+}
+
 const ERROR_MESSAGES: Record<string, string> = {
     PRIVATE_KEY_REJECTED: 'Private keys are not accepted. Submit a public key only.',
     INVALID_PUBLIC_KEY: 'The public key is invalid. Check the PEM format.',
@@ -36,18 +49,23 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 function mapSecurityError(error: unknown): SecurityErrorState {
     const details = (error ?? {}) as SecurityError & {
-        response?: {
-            status?: number;
-            data?: {
-                code?: string;
-                traceId?: string;
-            };
-        };
+        response?: SecurityErrorResponse;
     };
 
     const response = details.response;
-    const actualCode = response?.data?.code ?? details.code ?? 'UNKNOWN_ERROR';
-    const traceId = response?.data?.traceId ?? details.traceId;
+
+    const headerTraceId =
+        response?.headers?.get?.('X-Trace-Id') ??
+        response?.headers?.['x-trace-id'] ??
+        response?.headers?.['X-Trace-Id'];
+
+    const traceId =
+        (typeof headerTraceId === 'string' && headerTraceId) ||
+        response?.data?.traceId ||
+        details.traceId;
+
+    const actualCode =
+        response?.data?.code ?? details.code ?? 'UNKNOWN_ERROR';
 
     if (response?.status === 403 || actualCode === 'FORBIDDEN') {
         return {

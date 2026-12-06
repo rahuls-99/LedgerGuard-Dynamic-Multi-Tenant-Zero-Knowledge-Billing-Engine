@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import CopyableValue from './CopyableValue';
 import type {
     SecurityKey,
     SecurityPageData,
@@ -51,13 +52,13 @@ export default function SecuritySettingsView({
     const [registerOpen, setRegisterOpen] = useState(false);
     const [selectedKey, setSelectedKey] = useState<SecurityKey | null>(null);
 
-const handleRegister = async (request: {
-    label: string;
-    publicKeyPem: string;
-    lifetimeDays: number;
-}) => {
-    return await onRegister(request);
-};
+    const handleRegister = async (request: {
+        label: string;
+        publicKeyPem: string;
+        lifetimeDays: number;
+    }) => {
+        return onRegister(request);
+    };
 
     const handleRevoke = async (
         keyId: string,
@@ -91,9 +92,17 @@ const handleRegister = async (request: {
                         {actionError && (
                             <div role="alert">
                                 <p>{actionError.message}</p>
+
                                 {actionError.traceId && (
-                                    <p>Trace ID: {actionError.traceId}</p>
+                                    <p>
+                                        Trace ID:{' '}
+                                        <CopyableValue
+                                            value={actionError.traceId}
+                                            label="trace ID"
+                                        />
+                                    </p>
                                 )}
+
                                 <button
                                     type="button"
                                     onClick={onClearActionError}

@@ -217,7 +217,12 @@ export default function RegisterKeyDialog({
                         {error && (
                             <div role="alert">
                                 <p>{error}</p>
-                                {traceId && <p>Trace ID: {traceId}</p>}
+                                {traceId && (
+    <p>
+        Trace ID:{" "}
+        <CopyableValue value={traceId} label="trace ID" />
+    </p>
+)}
                             </div>
                         )}
 
