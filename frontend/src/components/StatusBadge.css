@@ -27,7 +27,7 @@
     align-items: center;
     justify-content: center;
     min-width: 12px;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-weight: 700;
 }
 
@@ -69,7 +69,7 @@
 /* Tooltip */
 .status-badge__tooltip {
     position: absolute;
-    z-index: 100;
+    z-index: var(--z-tooltip);
     left: 50%;
     bottom: calc(100% + 8px);
     transform: translateX(-50%);

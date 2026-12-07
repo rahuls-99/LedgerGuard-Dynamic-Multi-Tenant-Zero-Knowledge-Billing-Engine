@@ -1,71 +1,197 @@
-/* LedgerGuard shared responsive breakpoints */
+/* LedgerGuard responsive and cross-browser foundations */
 
 :root {
-    --breakpoint-mobile: 480px;
-    --breakpoint-tablet: 768px;
-    --breakpoint-laptop: 1024px;
-    --breakpoint-desktop: 1280px;
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
 }
 
-/* Prevent unwanted horizontal scrolling */
+/* Consistent sizing and flexible application layout */
 
-html,
-body,
-#root {
-    width: 100%;
-    max-width: 100%;
-    min-height: 100%;
-    margin: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
 }
 
 body {
-    overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
 }
 
-* {
-    box-sizing: border-box;
+#root {
+  width: 100%;
+  max-width: 1126px;
+  min-width: 0;
+  min-height: 100vh;
+  margin-inline: auto;
 }
 
-/* Responsive images and media */
+@supports (min-height: 100dvh) {
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+/* Prevent media from exceeding its container */
 
 img,
 video,
-canvas {
-    max-width: 100%;
+canvas,
+svg {
+  max-width: 100%;
 }
 
-/* Long text should not break the layout */
+img,
+video {
+  height: auto;
+}
+
+/* Allow flex and grid children to shrink */
+
+.responsive-grid,
+.card,
+main,
+section,
+article {
+  min-width: 0;
+}
+
+.responsive-grid {
+  display: grid;
+  width: 100%;
+  gap: var(--spacing-md);
+}
+
+/* Long identifiers and user-provided content */
 
 p,
 h1,
 h2,
 h3,
-span {
-    overflow-wrap: anywhere;
+td,
+th,
+label,
+pre,
+code {
+  overflow-wrap: break-word;
 }
 
-/* Mobile improvements */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
 
-@media (max-width: 480px) {
+/* Controls must remain within their containers */
 
-    button,
-    input,
-    select,
-    textarea {
-        min-height: 44px;
-        max-width: 100%;
-    }
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
 
-    .card {
-        width: 100%;
-        min-width: 0;
-    }
+textarea {
+  resize: vertical;
+}
+
+/* Visible keyboard focus */
+
+:focus-visible {
+  outline: 3px solid var(--accent, #7c3aed);
+  outline-offset: 3px;
 }
 
 /* Tablet */
 
 @media (max-width: 768px) {
-    .responsive-grid {
-        grid-template-columns: 1fr;
-    }
+  .responsive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #root {
+    border-inline: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  .card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  h1 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Respect device safe areas where a component uses full-screen layout */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast / forced colors */
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+}
+/* Ensure keyboard focus remains visible across components */
+:focus-visible {
+  outline: 3px solid var(--accent, #7c3aed) !important;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
+  }
 }

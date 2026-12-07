@@ -18,6 +18,7 @@ import "./App.css";
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const LedgerPage = lazy(() => import("./pages/LedgerPage"));
 const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage"));
+const LiveDemo = lazy(() => import("./components/live/Live.demo"));
 
 function App() {
   return (
@@ -35,6 +36,8 @@ function App() {
               <Route path="/login" element={<LoginPage />} />
 
               <Route path="/forbidden" element={<ForbiddenPage />} />
+
+              <Route path="/day19-demo" element={<LiveDemo />} />
 
               <Route element={<ProtectedRoute />}>
                 <Route
