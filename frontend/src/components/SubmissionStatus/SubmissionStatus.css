@@ -1,18 +1,18 @@
 .submission-status {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--spacing-md);
     width: 100%;
-    padding: 16px;
+    padding: var(--spacing-md);
     border: 1px solid var(--border-color, #d1d5db);
-    border-radius: 10px;
+    border-radius: var(--radius-card);
     background: var(--surface, #ffffff);
 }
 
 .submission-status__content {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--spacing-compact);
     min-width: 0;
 }
 
@@ -38,7 +38,7 @@
 .submission-status__message {
     margin: 4px 0 0;
     color: var(--text-primary, #111827);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
@@ -54,10 +54,10 @@
     min-height: 44px;
     padding: 10px 16px;
     border: 1px solid var(--border-color, #d1d5db);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--surface, #ffffff);
     color: var(--text-primary, #111827);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-weight: 600;
     cursor: pointer;
 }
@@ -94,7 +94,7 @@
 
 @media (max-width: 360px) {
     .submission-status {
-        padding: 12px;
+        padding: var(--spacing-compact);
     }
 
     .submission-status__actions {

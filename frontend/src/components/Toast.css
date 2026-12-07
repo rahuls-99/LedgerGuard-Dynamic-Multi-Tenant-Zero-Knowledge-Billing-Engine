@@ -2,7 +2,7 @@
     position: fixed;
     top: 80px;
     right: 20px;
-    z-index: 1100;
+    z-index: var(--z-toast);
     width: min(380px, calc(100vw - 32px));
     min-height: 56px;
     padding: var(--spacing-sm) var(--spacing-md);

@@ -9,7 +9,7 @@ const api = axios.create({
   },
 });
 
-// Attach token to every API request
+// Attach the authentication token to every API request.
 api.interceptors.request.use(
   (config) => {
     const token = getToken();
@@ -23,15 +23,32 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle API response errors
+// Capture trace IDs from successful and failed responses.
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const traceId = response.headers["x-trace-id"];
 
+    if (traceId) {
+      Object.assign(response, { traceId });
+    }
+
+    return response;
+  },
   (error) => {
-    const status = error.response?.status;
+    const response = error.response;
+
+    const traceId =
+      response?.headers?.["x-trace-id"] ??
+      response?.data?.traceId;
+
+    if (traceId) {
+      error.traceId = traceId;
+    }
+
+    const status = response?.status;
     const requestUrl = error.config?.url || "";
 
-    // Don't redirect when login itself fails
+    // Don't redirect when login itself fails.
     const isLoginRequest = requestUrl.includes("/real-auth/login");
 
     if (status === 401 && !isLoginRequest) {
@@ -46,7 +63,7 @@ api.interceptors.response.use(
       console.error("Access Denied: Cross-Tenant Action Not Allowed");
     }
 
-    if (!error.response) {
+    if (!response) {
       console.error("Cannot reach server. Please check your connection.");
     }
 

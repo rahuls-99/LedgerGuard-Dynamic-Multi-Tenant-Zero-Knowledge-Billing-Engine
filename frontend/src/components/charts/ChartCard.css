@@ -27,7 +27,7 @@
 .chart-card__subtitle {
     margin: 6px 0 0;
     color: #64748b;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .chart-card__content {
@@ -44,7 +44,7 @@
     display: block;
     text-align: center;
     color: #475569;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     margin-top: 8px;
 }
 
@@ -52,7 +52,7 @@
 .chart-skeleton {
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     animation: chart-pulse 1.5s ease-in-out infinite;
 }
 
@@ -90,7 +90,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--spacing-lg);
     text-align: center;
     color: #64748b;
     box-sizing: border-box;
@@ -104,13 +104,13 @@
 .chart-empty h3 {
     margin: 0 0 8px;
     color: #334155;
-    font-size: 16px;
+    font-size: var(--font-size-md);
 }
 
 .chart-empty p {
     max-width: 360px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 
@@ -122,23 +122,23 @@
 /* Responsive layout */
 @media (max-width: 768px) {
     .chart-card {
-        padding: 16px;
+        padding: var(--spacing-md);
     }
 
     .chart-card__title {
-        font-size: 16px;
+        font-size: var(--font-size-md);
     }
 
     .chart-empty {
         min-height: 180px;
-        padding: 16px;
+        padding: var(--spacing-md);
     }
 }
 
 @media (max-width: 480px) {
     .chart-card {
-        padding: 12px;
-        border-radius: 8px;
+        padding: var(--spacing-compact);
+        border-radius: var(--radius-md);
     }
 
     .chart-card__header {

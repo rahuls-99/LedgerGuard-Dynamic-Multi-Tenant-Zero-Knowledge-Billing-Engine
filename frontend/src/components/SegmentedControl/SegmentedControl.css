@@ -1,12 +1,12 @@
 .segmented-control {
     display: flex;
     align-items: stretch;
-    gap: 4px;
+    gap: var(--spacing-xs);
     width: 100%;
-    padding: 4px;
+    padding: var(--spacing-xs);
     background: var(--surface, #f1f5f9);
     border: 1px solid var(--border-color, #d1d5db);
-    border-radius: 10px;
+    border-radius: var(--radius-card);
 }
 
 .segmented-control__option {
@@ -48,6 +48,6 @@
 @media (max-width: 360px) {
     .segmented-control__option {
         padding: 10px 8px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 }

@@ -1,4 +1,4 @@
-[INFO] Scanning for projects...
+﻿[INFO] Scanning for projects...
 [INFO] Loaded 24571 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] 
 [INFO] --------------------< com.ledgerguard:ledgerguard >---------------------
@@ -129,7 +129,7 @@ Hibernate:
 2026-11-22T20:48:02.680+05:30 WARN  [main] [traceId=none] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
 2026-11-22T20:48:03.053+05:30 WARN  [main] [traceId=none] o.s.b.s.a.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 444f21fd-60ba-4f35-9378-c39730985306
+Using generated security password: [REDACTED]
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
