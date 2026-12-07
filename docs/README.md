@@ -72,3 +72,37 @@ The Chromium responsive suite passed 70 of 70 tests. Firefox, WebKit, Edge and p
 - [Token Audit Script](../frontend/scripts/token-audit.ps1)
 
 The initial UI polish batch is committed. Automated lint, build and Vitest checks passed. Full token, component-state and manual accessibility verification remain in progress.
+
+## Day27 — Final Documentation Deliverables
+
+| Document | Owner | Audience | Status |
+|---|---|---|---|
+| [Component Guide](COMPONENT_GUIDE.md) | Rachana | Frontend developers and reviewers | Draft — source and release-candidate verification pending |
+| [User Guide](USER_GUIDE.md) | Rachana | Organization members and administrators | Draft — release-candidate verification pending |
+| [Final Project Report](FINAL_REPORT.md) | Rachana | Project reviewers and engineering team | Draft — final evidence and release acceptance pending |
+
+## API Error Reference
+
+- [API Error Codes](ERROR_CODES.md) — confirmed API error codes and frontend handling guidance.
+
+## Final Release Candidate Evidence
+
+- [Final Screenshot Index](screenshots/final/INDEX.md) — required desktop and mobile screenshots; capture and approval pending.
+
+## Review Materials
+
+- [Reviewer Guide](REVIEWER_GUIDE.md) — review order, evidence expectations and acceptance guidance.
+
+- [Review Rubric](REVIEW_RUBRIC.md) — rating criteria and evidence requirements.
+
+- [Review Logistics](REVIEW_LOGISTICS.md) — agenda, preparation responsibilities and review procedure.
+
+- [Final Review Notes](FINAL_REVIEW_NOTES.md) — template for reviewer decisions, findings and follow-up actions.
+
+- [Presentation Timekeeping Cards](slides/TIMEKEEPING_CARDS.md) — slide timing, demo reminders and presenter cues.
+
+- [Reviewer Q&A](slides/REVIEW_QA.md) — evidence-based answers and guidance for unverified questions.
+
+- [Final Review Presentation](slides/LedgerGuard_Final_Review_Presentation_DRAFT.pptx) — 15-slide project review presentation draft.
+
+- [Review Handout](slides/LedgerGuard_Review_Handout_DRAFT.pdf) — one-page architecture, scorecard, limitations and reviewer references.
