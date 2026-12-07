@@ -44,7 +44,7 @@
 
 | #334155 | #e2e8f0 | 8.40:1 | Pass |
 
-| #aa3bff | #ffffff | 4.39:1 | Review |
+| #a638f5 | #ffffff | 4.66:1 | Pass |
 
 
 
@@ -78,11 +78,11 @@
 
 
 
-The light-theme accent pair `#aa3bff` on white measures 4.39:1. It is below the normal-text requirement of 4.5:1, although it exceeds the 3:1 UI-component threshold.
+The light-theme accent `#a638f5` on white measures 4.66:1 and meets the 4.5:1 normal-text threshold.
 
+The dark-theme accent `#c084fc` on `#16171d` measures 6.77:1 and meets the 4.5:1 normal-text threshold.
 
-
-If this accent is used for normal-sized text, select a darker accessible token and verify it before changing the application.
+Full component-level contrast verification, including hover, focus, disabled and overlay states, remains outstanding.
 
 
 
