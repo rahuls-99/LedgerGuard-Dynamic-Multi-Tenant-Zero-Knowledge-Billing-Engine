@@ -35,6 +35,7 @@ export default function DashboardPage() {
         <nav className="dashboard-navigation">
           <Link to="/ledger">Ledger</Link>
           <Link to="/analytics">Analytics</Link>
+          <Link to="/settings/security">Security</Link>
         </nav>
       </main>
     </div>

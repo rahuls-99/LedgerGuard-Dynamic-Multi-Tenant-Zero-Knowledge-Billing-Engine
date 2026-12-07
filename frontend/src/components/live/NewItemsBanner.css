@@ -1,0 +1,108 @@
+.new-items-banner {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-compact);
+    padding: 12px 16px;
+    border: 1px solid var(--banner-border, #bfdbfe);
+    border-radius: var(--radius-md);
+    background: var(--banner-background, #eff6ff);
+    color: var(--banner-text, #1e3a8a);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.new-items-banner__message {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+}
+
+.new-items-banner__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.new-items-banner__actions button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.new-items-banner__refresh {
+    background: var(--banner-action, #1d4ed8);
+    color: #fff;
+}
+
+.new-items-banner__dismiss {
+    background: transparent;
+    color: inherit;
+}
+
+.new-items-banner__actions button:hover:not(:disabled) {
+    filter: brightness(0.94);
+}
+
+.new-items-banner__actions button:focus-visible {
+    outline: 3px solid var(--banner-focus, #2563eb);
+    outline-offset: 2px;
+}
+
+.new-items-banner__actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+    .new-items-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .new-items-banner__actions {
+        width: 100%;
+    }
+
+    .new-items-banner__actions button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .new-items-banner {
+        animation: new-items-banner-enter 180ms ease-out;
+    }
+
+    @keyframes new-items-banner-enter {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    .new-items-banner {
+        border: 1px solid CanvasText;
+    }
+
+    .new-items-banner__actions button {
+        border: 1px solid ButtonText;
+    }
+
+    .new-items-banner__actions button:focus-visible {
+        outline: 2px solid Highlight;
+    }
+}

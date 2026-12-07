@@ -1,0 +1,235 @@
+
+.security-settings {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    color: #202938;
+}
+
+.security-settings__header {
+    margin-bottom: 24px;
+}
+
+.security-settings h1,
+.security-settings h2,
+.security-settings h3 {
+    margin-top: 0;
+}
+
+.security-settings section {
+    margin: 24px 0;
+}
+
+.security-settings button,
+.security-dialog button,
+.confirm-modal button {
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #202938;
+    cursor: pointer;
+}
+
+.security-settings button:disabled,
+.security-dialog button:disabled,
+.confirm-modal button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.security-settings button:focus-visible,
+.security-settings input:focus-visible,
+.security-settings textarea:focus-visible,
+.security-settings select:focus-visible,
+.security-dialog button:focus-visible,
+.security-dialog input:focus-visible,
+.security-dialog textarea:focus-visible,
+.security-dialog select:focus-visible,
+.confirm-modal button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.security-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-compact);
+    padding: var(--spacing-md);
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    background: #f8fafc;
+}
+
+.security-notice p {
+    margin: 0;
+}
+
+.signing-help-card,
+.security-policy-card {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #dbe2ea;
+    border-radius: var(--radius-md);
+    background: #fff;
+}
+
+.signing-help-card pre {
+    overflow-x: auto;
+    padding: var(--spacing-md);
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-size: var(--font-size-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.security-public-key-input,
+.security-revoke-dialog__details {
+    display: grid;
+    gap: var(--spacing-sm);
+    margin: 16px 0;
+}
+
+.security-public-key-input__textarea,
+.security-dialog textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: var(--spacing-compact);
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: var(--font-size-sm);
+}
+
+.security-dialog input,
+.security-dialog select,
+.security-revoke-dialog__details input,
+.security-revoke-dialog__details select,
+.security-revoke-dialog__details textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+}
+
+.security-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgb(15 23 42 / 60%);
+}
+
+.security-dialog {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-card);
+    background: #fff;
+}
+
+.security-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-compact);
+    margin-top: 20px;
+}
+
+.security-dialog__actions button[type="submit"] {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.security-revoke-dialog__details p {
+    overflow-wrap: anywhere;
+}
+
+.security-revoke-dialog__details {
+    margin-bottom: 20px;
+}
+
+.security-settings table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.security-settings th,
+.security-settings td {
+    padding: var(--spacing-compact);
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.security-settings th {
+    background: #f8fafc;
+}
+
+.security-key-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.security-key-status--active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.security-key-status--expired {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.security-key-status--revoked {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.security-settings [aria-busy="true"] {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .security-settings {
+        padding: var(--spacing-md);
+    }
+
+    .security-settings table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .security-dialog-backdrop {
+        align-items: end;
+        padding: var(--spacing-sm);
+    }
+
+    .security-dialog {
+        max-height: 95vh;
+        padding: 18px;
+    }
+
+    .security-dialog__actions {
+        flex-direction: column-reverse;
+    }
+
+    .security-dialog__actions button {
+        width: 100%;
+    }
+}

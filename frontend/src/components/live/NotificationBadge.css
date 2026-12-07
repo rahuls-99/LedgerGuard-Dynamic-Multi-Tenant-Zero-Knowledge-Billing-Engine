@@ -1,0 +1,25 @@
+.notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    min-height: 20px;
+    padding: 2px 6px;
+    border: 2px solid var(--notification-badge-border, #ffffff);
+    border-radius: 999px;
+    background: #b42318;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+    .notification-badge {
+        border: 2px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+}
