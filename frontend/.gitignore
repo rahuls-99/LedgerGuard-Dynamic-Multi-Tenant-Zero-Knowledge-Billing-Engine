@@ -23,12 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-<<<<<<< HEAD
 *.tsbuildinfo
-=======
 # TypeScript build information
 *.tsbuildinfo
 
 # Temporary backup files
 *.backup
->>>>>>> origin/feature/rachana-final-docs
