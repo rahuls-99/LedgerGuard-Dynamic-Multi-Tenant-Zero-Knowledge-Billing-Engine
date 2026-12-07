@@ -110,3 +110,13 @@ Full token audit and manual accessibility verification remain in progress.
 
 Full token audit and manual accessibility verification remain in progress.
 
+## Z-index Token Cleanup — 7 December 2026
+
+- Added seven shared layering tokens to `src/index.css`.
+- Replaced all 12 hardcoded z-index declarations across frontend stylesheets.
+- Updated the Design System layering table.
+- Verified no numeric z-index declarations remain.
+- Lint passed with 0 errors and 5 existing warnings.
+- Production build passed.
+- Vitest passed: 48 files, 339 tests.
+- Manual visual stacking verification remains pending.

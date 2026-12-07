@@ -101,14 +101,19 @@ Not every state applies to every component. See `COMPONENT_STATE_MATRIX.md` for 
 
 ## 5. Layering
 
-Use a consistent stacking order:
+Use shared z-index tokens in frontend stylesheets.
 
-1. Main content
-2. Sticky headers
-3. Notification and banner region
-4. Modal and dialog overlays
+| Layer | Token | Value |
+|---|---|---:|
+| Table sticky header | `--z-table-header` | 2 |
+| Sticky headers and banners | `--z-sticky` | 10 |
+| Floating panels and live details | `--z-floating` | 20 |
+| Tooltips | `--z-tooltip` | 30 |
+| Alert banners | `--z-banner` | 40 |
+| Modal and dialog overlays | `--z-modal` | 1000 |
+| Toast notifications | `--z-toast` | 1100 |
 
-Use the existing z-index variables where available. Numeric values and remaining hardcoded declarations require a separate audit before this scale can be considered fully verified.
+Avoid introducing new hardcoded z-index values. Use the appropriate shared token.
 
 ## 6. Motion
 

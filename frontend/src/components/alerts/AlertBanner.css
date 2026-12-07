@@ -393,7 +393,7 @@
 .banner-region {
   position: sticky;
   top: calc(var(--navbar-height, 64px) + env(safe-area-inset-top, 0px));
-  z-index: 40;
+  z-index: var(--z-banner);
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;

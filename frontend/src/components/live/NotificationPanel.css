@@ -1,6 +1,6 @@
 .notification-panel {
     position: absolute;
-    z-index: 1000;
+    z-index: var(--z-floating);
     top: calc(100% + 8px);
     right: 0;
     display: flex;

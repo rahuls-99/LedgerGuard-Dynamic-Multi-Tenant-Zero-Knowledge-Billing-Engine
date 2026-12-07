@@ -32,6 +32,15 @@
   --radius-card: 10px;
   --radius-lg: 12px;
 
+  /* Layering */
+  --z-table-header: 2;
+  --z-sticky: 10;
+  --z-floating: 20;
+  --z-tooltip: 30;
+  --z-banner: 40;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
