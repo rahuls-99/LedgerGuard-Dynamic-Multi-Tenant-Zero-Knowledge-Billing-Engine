@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ﻿# LedgerGuard - Dynamic Multi-Tenant Zero-Knowledge Billing Engine
 
 Spring Boot (Java 17) multi-tenant billing and double-entry ledger backend with dynamic HikariCP routing, Flyway migrations, idempotency, transaction recovery, request signing, and analytics/SSE endpoints.
@@ -16,7 +15,6 @@ Spring Boot (Java 17) multi-tenant billing and double-entry ledger backend with 
 - POST /api/v1/ledger/post
 - GET /api/analytics/summary
 - GET /api/live/events
-=======
 # LedgerGuard-Dynamic-Multi-Tenant-Zero-Knowledge-Billing-Engine
 LedgerGuard is a secure and scalable billing platform that allows multiple companies to manage their customers, subscriptions, invoices, and payments through a single system. It ensures data isolation between tenants and uses Zero-Knowledge Proofs to verify billing-related information without exposing sensitive data.
 # LedgerGuard
@@ -316,4 +314,3 @@ These are project evaluation targets and must be validated through actual benchm
 ## Documentation Index
 
 See [docs/README.md](docs/README.md) for architecture, API contracts, design decisions, known limitations, accessibility information, and project evidence.
->>>>>>> origin/feature/rachana-final-docs
