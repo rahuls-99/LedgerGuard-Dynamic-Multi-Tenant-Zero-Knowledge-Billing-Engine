@@ -67,7 +67,7 @@
   -moz-osx-font-smoothing: grayscale;
 
   @media (max-width: 1024px) {
-    font-size: 16px;
+    font-size: var(--font-size-md);
   }
 }
 
@@ -145,7 +145,7 @@ h2 {
   margin: 0 0 8px;
 
   @media (max-width: 1024px) {
-    font-size: 20px;
+    font-size: var(--font-size-lg);
   }
 }
 

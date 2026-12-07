@@ -36,11 +36,11 @@
 .stat-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--spacing-compact);
     min-width: 0;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -89,7 +89,7 @@
 .stat-card__breakdown li {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--spacing-compact);
     color: #475569;
     font-size: 0.875rem;
 }

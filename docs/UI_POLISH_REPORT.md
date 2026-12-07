@@ -120,3 +120,18 @@ Full token audit and manual accessibility verification remain in progress.
 - Production build passed.
 - Vitest passed: 48 files, 339 tests.
 - Manual visual stacking verification remains pending.
+## Additional Typography Token Cleanup — 7 December 2026
+
+- Replaced hardcoded 16px, 20px and 28px font sizes with shared typography tokens.
+- Updated matching declarations across frontend CSS files.
+- Verified no matching hardcoded declarations remain.
+- Full lint, build and test verification will run after the current cleanup batch.
+## Additional Design Token Cleanup — 7 December 2026
+
+- Replaced matching 16px, 20px and 28px font sizes with typography tokens.
+- Replaced the StatCard 12px radius with `--radius-lg`.
+- Replaced matching 4px and 8px padding values with spacing tokens.
+- Replaced matching 4px, 12px and 16px gaps with spacing tokens.
+- Verified the targeted font-size and gap values are no longer hardcoded.
+- Special-purpose values remain unchanged where no suitable shared token exists.
+- Full verification is pending for this cleanup batch.

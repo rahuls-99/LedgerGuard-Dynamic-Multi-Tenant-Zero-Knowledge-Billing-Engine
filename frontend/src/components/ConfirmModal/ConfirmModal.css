@@ -28,7 +28,7 @@
 
 .confirm-modal__title {
     margin: 0 0 16px;
-    font-size: 20px;
+    font-size: var(--font-size-lg);
     font-weight: 700;
 }
 
@@ -51,7 +51,7 @@
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--spacing-compact);
 }
 
 .confirm-modal__actions button {

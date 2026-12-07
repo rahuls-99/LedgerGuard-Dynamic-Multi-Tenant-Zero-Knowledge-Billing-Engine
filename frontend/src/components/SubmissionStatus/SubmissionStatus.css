@@ -1,7 +1,7 @@
 .submission-status {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--spacing-md);
     width: 100%;
     padding: var(--spacing-md);
     border: 1px solid var(--border-color, #d1d5db);
@@ -12,7 +12,7 @@
 .submission-status__content {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--spacing-compact);
     min-width: 0;
 }
 

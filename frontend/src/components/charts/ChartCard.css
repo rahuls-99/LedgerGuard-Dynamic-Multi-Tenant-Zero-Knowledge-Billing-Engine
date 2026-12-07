@@ -104,7 +104,7 @@
 .chart-empty h3 {
     margin: 0 0 8px;
     color: #334155;
-    font-size: 16px;
+    font-size: var(--font-size-md);
 }
 
 .chart-empty p {
@@ -126,7 +126,7 @@
     }
 
     .chart-card__title {
-        font-size: 16px;
+        font-size: var(--font-size-md);
     }
 
     .chart-empty {

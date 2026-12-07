@@ -19,7 +19,7 @@ body {
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--spacing-compact);
   padding: 30px;
   background: white;
   border-radius: 12px;
@@ -51,7 +51,7 @@ body {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--font-size-md);
 }
 
 .login-form button:disabled {
@@ -112,7 +112,7 @@ body {
   .dashboard-header {
     padding: 16px 20px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--spacing-compact);
   }
 
   .dashboard-content {

@@ -20,7 +20,7 @@
 
 .amount-input__currency {
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-md);
     font-weight: 600;
 }
 
@@ -33,7 +33,7 @@
     background: transparent;
     color: var(--text-primary);
     font-family: var(--sans);
-    font-size: 16px;
+    font-size: var(--font-size-md);
 }
 
 .amount-input__field:disabled {
