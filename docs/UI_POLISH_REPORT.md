@@ -2,9 +2,9 @@
 
 
 
-\*\*Last updated:\*\* 7 December 2026  
+\*\*Last updated:\*\* 7 December 2026
 
-\*\*Owner:\*\* Rachana  
+\*\*Owner:\*\* Rachana
 
 \*\*Branch:\*\* `feature/rachna-final-polish`
 
@@ -46,6 +46,8 @@ Improve frontend consistency, usability, accessibility and wording without intro
 
 | Vitest | 48 test files passed |
 
+
+
 \### Additional spacing token cleanup — 7 December 2026
 
 
@@ -77,6 +79,32 @@ Replaced repeated hardcoded spacing values with existing design tokens across 12
 \- Commit: `faddaf6`
 
 \- Push: successful
+
+
+
+Full token audit and manual accessibility verification remain in progress.
+
+\## Typography and Radius Token Cleanup — 7 December 2026
+
+
+
+\- Replaced hardcoded `13px` font sizes with `var(--font-size-sm)`.
+
+\- Replaced hardcoded `8px` border radii with `var(--radius-md)`.
+
+\- Updated 14 component CSS files.
+
+\- `npm run lint`: passed, 0 errors and 5 existing warnings.
+
+\- `npm run build`: passed.
+
+\- `npx vitest run`: passed, 48 files and 339 tests.
+
+\- `npx playwright test --project=chromium`: passed, 70 tests.
+
+\- `git diff --check`: passed.
+
+\- Commit: `ea5e2e1` — pushed to `feature/rachna-final-polish`.
 
 
 
