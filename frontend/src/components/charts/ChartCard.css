@@ -110,7 +110,7 @@
 .chart-empty p {
     max-width: 360px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 
@@ -137,7 +137,7 @@
 
 @media (max-width: 480px) {
     .chart-card {
-        padding: 12px;
+        padding: var(--spacing-compact);
         border-radius: var(--radius-md);
     }
 

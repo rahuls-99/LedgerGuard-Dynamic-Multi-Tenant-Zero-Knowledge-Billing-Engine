@@ -39,11 +39,11 @@
 
 .confirm-modal__warning {
     margin: 0 0 24px;
-    padding: 12px;
+    padding: var(--spacing-compact);
     border-radius: var(--radius-md);
     background: #fff7ed;
     color: #9a3412;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 
@@ -59,7 +59,7 @@
     min-height: 44px;
     padding: 10px 16px;
     border-radius: var(--radius-md);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-weight: 600;
     cursor: pointer;
 }

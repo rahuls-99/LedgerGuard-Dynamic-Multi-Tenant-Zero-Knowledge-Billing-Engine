@@ -1,202 +1,168 @@
-\# LedgerGuard — Frontend Design System
+# LedgerGuard Design System
 
+**Last updated:** 7 December 2026
+**Owner:** Rachana
+**Status:** Day 26 — UI polish in progress
 
+## 1. Purpose
 
-\*\*Last updated:\*\* 7 December 2026  
+This document defines the shared visual tokens and UI consistency rules used by the LedgerGuard frontend.
 
-\*\*Owner:\*\* Rachana  
+The goal is to maintain a consistent, responsive, accessible interface without introducing new product features.
 
-\*\*Status:\*\* Day 26 working reference
+## 2. Design Tokens
 
+Shared design tokens are defined in `frontend/src/index.css`.
 
+### Typography
 
-\## 1. Purpose
-
-
-
-This document defines the frontend consistency rules for LedgerGuard. Existing application tokens and component behavior should be reused instead of introducing unnecessary styling variations.
-
-
-
-\## 2. Design tokens
-
-
-
-The following tokens are currently defined in `src/index.css`:
-
-
-
-| Token | Current value | Purpose |
-
+| Token | Value | Usage |
 |---|---:|---|
+| `--font-size-sm` | 13px | Supporting and secondary text |
+| `--font-size-base` | 14px | Standard component text |
+| `--font-size-md` | 16px | Body and emphasized text |
+| `--font-size-lg` | 20px | Section headings |
+| `--font-size-xl` | 28px | Large headings |
 
-| `--font-size-sm` | 13px | Small text |
+Use the shared typography tokens instead of repeating hardcoded font sizes.
 
-| `--font-size-md` | 16px | Standard text |
+### Spacing
 
-| `--font-size-lg` | 20px | Large text |
+| Token | Value | Usage |
+|---|---:|---|
+| `--spacing-xs` | 4px | Very small spacing |
+| `--spacing-sm` | 8px | Compact gaps |
+| `--spacing-compact` | 12px | Compact padding |
+| `--spacing-md` | 16px | Standard spacing |
+| `--spacing-lg` | 24px | Section spacing |
+| `--spacing-xl` | 32px | Large layout spacing |
 
-| `--font-size-xl` | 28px | Extra-large text |
+Use spacing tokens for repeated margins, padding and gaps where appropriate.
 
-| `--spacing-xs` | 4px | Extra-small spacing |
+### Border Radius
 
-| `--spacing-sm` | 8px | Small spacing |
+| Token | Value | Usage |
+|---|---:|---|
+| `--radius-sm` | 4px | Small controls |
+| `--radius-md` | 8px | Standard controls and panels |
+| `--radius-card` | 10px | Card surfaces |
+| `--radius-lg` | 12px | Larger containers |
 
-| `--spacing-md` | 16px | Medium spacing |
+### Colors
 
-| `--spacing-lg` | 24px | Large spacing |
+Use the existing semantic color variables in `frontend/src/index.css`, including:
 
-| `--spacing-xl` | 32px | Extra-large spacing |
+- `--text-primary`
+- `--text-secondary`
+- `--surface`
+- `--border`
+- `--border-color`
+- Existing theme-specific accent and status colors
 
-| `--radius-sm` | 4px | Small radius |
+Do not introduce duplicate color values when an appropriate semantic token already exists.
 
-| `--radius-md` | 8px | Medium radius |
+### Shadows
 
-| `--radius-lg` | 12px | Large radius |
+Use the existing shared shadow variables from `frontend/src/index.css`. Avoid adding repeated hardcoded shadow definitions.
 
+## 3. Component Consistency
 
+The following component families should follow the same visual and interaction rules:
 
-Use these tokens where appropriate instead of repeating hardcoded values.
+- Alerts and notifications
+- Amount inputs and form fields
+- Charts and statistic cards
+- Confirmation dialogs
+- Date range picker
+- Limits and status indicators
+- Security components
+- Submission status and transaction results
+- Toast notifications
 
+Keep spacing, typography, border radius, icon alignment and surface styling consistent within each component family.
 
+## 4. Interaction States
 
-\## 3. Component consistency
-
-
-
-Components should maintain consistent:
-
-
-
-\- Spacing and alignment.
-
-\- Typography and heading hierarchy.
-
-\- Border radius and surface treatment.
-
-\- Button sizes and interaction states.
-
-\- Icon alignment and sizing.
-
-\- Table and card layouts.
-
-\- Error, loading and empty-state presentation.
-
-
-
-\## 4. Interaction states
-
-
-
-Each applicable interactive component should be reviewed for:
-
-
+Review applicable components for these states:
 
 | State | Expected behavior |
-
 |---|---|
-
-| Default | Clear and readable |
-
-| Hover | Consistent visual feedback |
-
+| Default | Clear and readable presentation |
+| Hover | Subtle visual feedback |
 | Focus-visible | Clearly visible keyboard focus |
+| Active | Clear pressed or selected state |
+| Disabled | Visually distinct and non-interactive |
+| Loading | Communicates ongoing work |
+| Error | Explains the problem and next action |
+| Empty | Provides a helpful explanation |
+| Long content | Wraps without breaking the layout |
 
-| Active | Clear interaction feedback |
+Not every state applies to every component. See `COMPONENT_STATE_MATRIX.md` for the component review checklist.
 
-| Disabled | Visually distinguishable and unavailable |
+## 5. Layering
 
-| Loading | Communicates ongoing activity |
+Use a consistent stacking order:
 
-| Error | Explains the problem and next step |
+1. Main content
+2. Sticky headers
+3. Notification and banner region
+4. Modal and dialog overlays
 
-| Empty | Provides useful guidance |
+Use the existing z-index variables where available. Numeric values and remaining hardcoded declarations require a separate audit before this scale can be considered fully verified.
 
-| Long content | Wraps without breaking layout |
+## 6. Motion
 
+- Keep routine transitions within approximately 100–250ms.
+- Use consistent easing.
+- Avoid moving content unexpectedly after user actions.
+- Respect `prefers-reduced-motion`.
+- Avoid unnecessary animation.
 
+## 7. Accessibility
 
-Not every state applies to every component.
+- Maintain at least 4.5:1 contrast for normal text.
+- Maintain at least 3:1 contrast for large text and meaningful UI boundaries.
+- Keep keyboard focus visible.
+- Ensure controls have accessible names and usable focus order.
+- Support responsive reflow and text resizing.
+- Respect reduced-motion and forced-colors preferences.
 
+See `CONTRAST_AUDIT.md` and `ACCESSIBILITY_REPORT.md` for current findings and outstanding verification.
 
+## 8. Responsive Layout
 
-\## 5. Layering guidelines
+- Avoid horizontal page overflow.
+- Allow long labels and values to wrap.
+- Keep forms and cards usable on narrow screens.
+- Check layouts at mobile, tablet and desktop widths.
+- Do not rely on fixed widths where flexible sizing is appropriate.
 
+## 9. Implementation Rules
 
+1. Prefer existing shared tokens over repeated hardcoded values.
+2. Keep component-specific styles close to their components.
+3. Do not change backend behavior as part of UI polish.
+4. Do not change teammate-owned chart or end-to-end work without coordination.
+5. Verify visual and functional behavior after CSS changes.
+6. Keep accessibility and responsive behavior intact.
 
-Use a consistent layering order:
+## 10. Audit Status
 
+The Day 26 token cleanup is in progress.
 
+- Shared typography, spacing and radius tokens are defined.
+- Several component styles have been updated to use shared tokens.
+- The token audit script identifies candidate hardcoded values for review.
+- Not every candidate is a defect; breakpoints, accessibility overrides and one-off geometry may legitimately use fixed values.
+- Full contrast, component-state and manual accessibility verification remain outstanding.
 
-1\. Normal page content.
+No full WCAG 2.2 AA conformance claim is made by this document.
 
-2\. Sticky headers.
+## 11. Related Documentation
 
-3\. Notification and banner region.
-
-4\. Modal and dialog overlays.
-
-
-
-Exact numeric z-index values must be checked against the existing application before finalizing the scale.
-
-
-
-\## 6. Motion guidelines
-
-
-
-\- Prefer short transitions in the 100–250ms range.
-
-\- Use consistent easing.
-
-\- Avoid unexpected layout shifts.
-
-\- Respect `prefers-reduced-motion`.
-
-\- Avoid unnecessary animation.
-
-
-
-\## 7. Accessibility guidelines
-
-
-
-\- Maintain visible keyboard focus.
-
-\- Use semantic HTML and accessible names.
-
-\- Preserve logical keyboard navigation.
-
-\- Ensure sufficient text and UI contrast.
-
-\- Support responsive layouts and text resizing.
-
-\- Check forced-colors and reduced-motion preferences.
-
-
-
-Target contrast:
-
-\- Normal text: at least 4.5:1.
-
-\- Large text: at least 3:1.
-
-\- Meaningful UI components: at least 3:1.
-
-
-
-Actual contrast results must be measured and documented separately.
-
-
-
-\## 8. Responsive behavior
-
-
-
-\- Prevent horizontal overflow.
-
-\- Preserve readable content at narrow widths.
-
-\- Keep
-
+- `UI_POLISH_RUBRIC.md`
+- `UI_POLISH_REPORT.md`
+- `COMPONENT_STATE_MATRIX.md`
+- `CONTRAST_AUDIT.md`
+- `COPY_DECK.md`
+- `ACCESSIBILITY_REPORT.md`

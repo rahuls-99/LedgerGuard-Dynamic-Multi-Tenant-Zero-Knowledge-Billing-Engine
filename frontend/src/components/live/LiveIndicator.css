@@ -73,7 +73,7 @@
     top: calc(100% + 8px);
     left: 0;
     width: min(300px, calc(100vw - 32px));
-    padding: 12px;
+    padding: var(--spacing-compact);
     border: 1px solid #d0d5dd;
     border-radius: var(--radius-md);
     background: #fff;

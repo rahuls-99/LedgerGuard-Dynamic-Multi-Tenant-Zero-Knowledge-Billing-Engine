@@ -15,7 +15,7 @@
 }
 
 .new-items-banner__message {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-weight: 600;
 }
 
@@ -31,7 +31,7 @@
     border: 1px solid transparent;
     border-radius: 6px;
     font: inherit;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-weight: 600;
     cursor: pointer;
 }

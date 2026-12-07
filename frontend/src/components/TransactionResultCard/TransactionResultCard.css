@@ -68,7 +68,7 @@
 
 .transaction-result-rollback-note {
   margin-bottom: 16px;
-  padding: 12px;
+  padding: var(--spacing-compact);
   border-radius: var(--radius-sm);
   background: var(--status-pending-bg);
   color: var(--status-pending-text);
@@ -139,7 +139,7 @@
 
 .transaction-result-note {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .transaction-result-actions {

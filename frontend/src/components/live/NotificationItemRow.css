@@ -1,4 +1,4 @@
-﻿.notification-item {
+.notification-item {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 8px 12px;
