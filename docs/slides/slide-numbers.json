@@ -1,0 +1,38 @@
+{
+  "note": "Historical backend test run evidence; not final release-candidate verification.",
+  "backend_test_run": {
+    "total_tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "tenant_isolation_audit_tests": 9,
+    "build": "SUCCESS",
+    "finished_at": "2026-11-22T20:19:31+05:30",
+    "evidence": [
+      {
+        "file": "docs/evidence/test-summary.txt",
+        "line": 4447,
+        "excerpt": "[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0"
+      },
+      {
+        "file": "docs/evidence/test-summary.txt",
+        "line": 4443,
+        "excerpt": "[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.633 s -- in com.ledgerguard.security.TenantIsolationAuditIT"
+      },
+      {
+        "file": "docs/evidence/test-summary.txt",
+        "line": 4450,
+        "excerpt": "[INFO] BUILD SUCCESS"
+      },
+      {
+        "file": "docs/evidence/test-summary.txt",
+        "line": 4453,
+        "excerpt": "[INFO] Finished at: 2026-11-22T20:19:31+05:30"
+      }
+    ]
+  },
+  "performance_metrics": {
+    "status": "not_measured",
+    "note": "No benchmark figures are asserted by this file."
+  }
+}
