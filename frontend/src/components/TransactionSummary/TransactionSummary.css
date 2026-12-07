@@ -32,7 +32,7 @@
 .transaction-summary__item dt {
     flex: 0 0 110px;
     color: var(--text-secondary, #64748b);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     font-weight: 500;
 }
 

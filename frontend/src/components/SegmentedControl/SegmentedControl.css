@@ -48,6 +48,6 @@
 @media (max-width: 360px) {
     .segmented-control__option {
         padding: 10px 8px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 }

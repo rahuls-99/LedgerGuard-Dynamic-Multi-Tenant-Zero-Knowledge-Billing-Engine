@@ -111,7 +111,7 @@
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text-h);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .toast button:focus-visible {

@@ -27,7 +27,7 @@
 .chart-card__subtitle {
     margin: 6px 0 0;
     color: #64748b;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .chart-card__content {
@@ -44,7 +44,7 @@
     display: block;
     text-align: center;
     color: #475569;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     margin-top: 8px;
 }
 
@@ -52,7 +52,7 @@
 .chart-skeleton {
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     animation: chart-pulse 1.5s ease-in-out infinite;
 }
 
@@ -138,7 +138,7 @@
 @media (max-width: 480px) {
     .chart-card {
         padding: 12px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
     }
 
     .chart-card__header {

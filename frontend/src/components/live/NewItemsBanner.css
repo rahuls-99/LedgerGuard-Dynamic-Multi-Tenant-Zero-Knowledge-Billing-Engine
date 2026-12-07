@@ -8,7 +8,7 @@
     gap: 12px;
     padding: 12px 16px;
     border: 1px solid var(--banner-border, #bfdbfe);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--banner-background, #eff6ff);
     color: var(--banner-text, #1e3a8a);
     box-shadow: 0 2px 6px rgb(0 0 0 / 8%);

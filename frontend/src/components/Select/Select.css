@@ -21,7 +21,7 @@
     min-height: 44px;
     padding: 10px 12px;
     border: 1px solid var(--border-color, #d1d5db);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--surface, #ffffff);
     color: var(--text-primary, #111827);
     font-family: var(--sans, Arial, sans-serif);
@@ -46,5 +46,5 @@
 .custom-select__error {
     margin: 0;
     color: #dc2626;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }

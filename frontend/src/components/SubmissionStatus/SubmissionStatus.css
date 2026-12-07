@@ -54,7 +54,7 @@
     min-height: 44px;
     padding: 10px 16px;
     border: 1px solid var(--border-color, #d1d5db);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--surface, #ffffff);
     color: var(--text-primary, #111827);
     font-size: 14px;

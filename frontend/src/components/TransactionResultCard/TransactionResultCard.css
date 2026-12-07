@@ -119,7 +119,7 @@
   color: var(--text-h);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .transaction-result button:focus-visible {
